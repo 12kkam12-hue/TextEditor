@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+*.exe
+*.o
+.env*
+.vscode/
+.idea/
+backend/documents/*
+!backend/documents/.gitkeep
+backend/vendor/*.h
+backend/vendor/*.hpp

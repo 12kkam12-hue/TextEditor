@@ -1,0 +1,434 @@
+{
+  "info": {
+    "name": "Text Editor • Local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · اختبار الاتصال",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health",
+        "header": [],
+        "description": "ابدأ بالطلب ده للتأكد إن السيرفر بيرد."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · مستند جديد",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/new",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "امسح النص والسجل وافصل اسم الملف الحالي بعد تأكيد المستخدم. الملفات المحفوظة تفضل موجودة.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · إضافة نص أو الكتابة فوق تحديد",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/insert",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "أرسل موضع البداية والنص. الحقل deleteLength اختياري وبيحدد طول التحديد المراد استبداله. المؤشر ينتقل لنهاية النص المضاف.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": 0,\n  \"text\": \"Hello World Hello\",\n  \"deleteLength\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · قراءة حالة المحرر",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/text",
+        "header": [],
+        "description": "استرجع آخر حالة مؤكدة بعد تحديث الصفحة. تحريك المؤشر وحده محلي، لذلك cursor هنا هو موضع آخر عملية على السيرفر."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · حذف جزء من النص",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/delete",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "احذف المسافة والكلمة الأخيرة. المؤشر يرجع لبداية الجزء المحذوف.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": 11,\n  \"length\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · التراجع",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/undo",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "استرجع الجزء المحذوف. لو السجل فاضي رجّع 409 مع NOTHING_TO_UNDO.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · إعادة التنفيذ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/redo",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "أعد حذف الجزء الأخير. لو مفيش عملية متاحة رجّع 409 مع NOTHING_TO_REDO.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 · البحث",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/search",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "النتائج مرتبة وغير متداخلة. لو الكلمة مش موجودة يرجع 200 مع count يساوي صفر وpositions فارغة.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Hello\",\n  \"caseSensitive\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 · الاستبدال",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/replace",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "لو replaceAll بقيمة false غيّر أول نتيجة فقط. النص البديل ممكن يكون فاضي. بعد التغيير المؤشر في نهاية المستند. لو مفيش نتائج رجّع صفر من غير تغيير السجل.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"oldText\": \"Hello\",\n  \"newText\": \"Hi\",\n  \"replaceAll\": true,\n  \"caseSensitive\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · إحصائيات النص",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stats",
+        "header": [],
+        "description": "النص الحالي هو Hi World. احسب المسافات العادية فقط في spaces."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 · تكرار الكلمات",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/frequency",
+        "header": [],
+        "description": "كل كلمة مفتاح وعدد مرات ظهورها هو القيمة. ترتيب المفاتيح غير مهم."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 · حفظ المستند",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/save",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "احفظ النص الحالي. لو الاسم موجود وoverwrite بقيمة false، أرجع 409 مع FILE_EXISTS. أعد الطلب بقيمة true بعد موافقة المستخدم.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filename\": \"lecture1.txt\",\n  \"overwrite\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 · قائمة الملفات",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/files",
+        "header": [],
+        "description": "اعرض أسماء الملفات المتاحة داخل documents. المثال يفترض إن ده الملف الوحيد."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 · فتح ملف",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/open",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "اقرأ الملف كاملًا الأول. عند النجاح استبدل محتوى القائمة وصفّر السجل والمؤشر. عند الفشل احتفظ بالمستند الحالي.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filename\": \"lecture1.txt\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Success\", () => pm.expect(pm.response.json().success).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

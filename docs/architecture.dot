@@ -1,0 +1,17 @@
+digraph Editor {
+ graph [bgcolor="#F6F9FC",pad=.35,nodesep=.27,ranksep=.38,fontname="DejaVu Sans",fontcolor="#18334C",labelloc=t,label="TEXT EDITOR    /    DATA STRUCTURES\n ",fontsize=20]
+ node [style="rounded,filled",shape=box,penwidth=1.2,color="#B2C8D6",fillcolor="white",fontname="DejaVu Sans",fontcolor="#18334C",margin=".21,.15",fontsize=13]
+ edge [color="#527289",fontcolor="#365269",fontsize=11,fontname="DejaVu Sans",arrowsize=.7]
+ ui [label="islam   /   React\nEditor.jsx  +  Toolbar.jsx  +  api.js",fillcolor="#D4F5E9",color="#57AA94"]
+ api [label="hazem   /   HTTP server\nmain.cpp  +  Routes.cpp",fillcolor="#18334C",fontcolor=white]
+ editor [label="hazem   /   Editor.cpp\nOne document per server",fillcolor="#18334C",fontcolor=white]
+ ui -> api [label="  HTTP + JSON   /api/*",dir=both]
+ api -> editor [label="  C++ calls",dir=both]
+ text [label="ahmed\nLinkedList\nText buffer"]
+ hist [label="mahmoud\nHistory + Stack\nUndo / Redo"]
+ analysis [label="ziad\nTextUtils + HashTable\nSearch / Replace / Stats"]
+ file [label="hazem\nFileManager\nOpen / Save",fillcolor="#FFEDD6"]
+ disk [shape=cylinder,label="documents/*.txt",fillcolor="#FFEDD6"]
+ editor -> {text hist analysis file} [dir=both]
+ file -> disk [dir=both]
+}

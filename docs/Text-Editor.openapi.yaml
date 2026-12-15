@@ -1,0 +1,862 @@
+openapi: 3.0.3
+info:
+  title: Text Editor | React + C++
+  version: 1.0.0
+  description: عقد مقترح لمحرر محلي بمستند واحد. المواضع والأطوال بوحدات UTF-16 بدءًا من صفر. الملفات بصيغة UTF-8.
+servers:
+- url: http://127.0.0.1:8080
+paths:
+  /api/health:
+    get:
+      operationId: health
+      summary: اختبار الاتصال
+      description: ابدأ بالطلب ده للتأكد إن السيرفر بيرد.
+      tags:
+      - System
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                success: true
+                message: Server is running
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+  /api/new:
+    post:
+      operationId: newEditor
+      summary: مستند جديد
+      description: امسح النص والسجل وافصل اسم الملف الحالي بعد تأكيد المستخدم. الملفات المحفوظة تفضل موجودة.
+      tags:
+      - Editor
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: ''
+                cursor: 0
+                canUndo: false
+                canRedo: false
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewRequest'
+            example: {}
+  /api/insert:
+    post:
+      operationId: insert
+      summary: إضافة نص أو الكتابة فوق تحديد
+      description: أرسل موضع البداية والنص. الحقل deleteLength اختياري وبيحدد طول التحديد المراد استبداله. المؤشر
+        ينتقل لنهاية النص المضاف.
+      tags:
+      - Editor
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: Hello World Hello
+                cursor: 17
+                canUndo: true
+                canRedo: false
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsertRequest'
+            example:
+              position: 0
+              text: Hello World Hello
+              deleteLength: 0
+  /api/text:
+    get:
+      operationId: text
+      summary: قراءة حالة المحرر
+      description: استرجع آخر حالة مؤكدة بعد تحديث الصفحة. تحريك المؤشر وحده محلي، لذلك cursor هنا هو موضع آخر عملية
+        على السيرفر.
+      tags:
+      - Editor
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: Hello World Hello
+                cursor: 17
+                canUndo: true
+                canRedo: false
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+  /api/delete:
+    post:
+      operationId: deleteEditor
+      summary: حذف جزء من النص
+      description: احذف المسافة والكلمة الأخيرة. المؤشر يرجع لبداية الجزء المحذوف.
+      tags:
+      - Editor
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: Hello World
+                cursor: 11
+                canUndo: true
+                canRedo: false
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteRequest'
+            example:
+              position: 11
+              length: 6
+  /api/undo:
+    post:
+      operationId: undo
+      summary: التراجع
+      description: استرجع الجزء المحذوف. لو السجل فاضي رجّع 409 مع NOTHING_TO_UNDO.
+      tags:
+      - History
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: Hello World Hello
+                cursor: 17
+                canUndo: true
+                canRedo: true
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '409':
+          description: History stack is empty
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: NOTHING_TO_UNDO
+                message: History stack is empty
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UndoRequest'
+            example: {}
+  /api/redo:
+    post:
+      operationId: redo
+      summary: إعادة التنفيذ
+      description: أعد حذف الجزء الأخير. لو مفيش عملية متاحة رجّع 409 مع NOTHING_TO_REDO.
+      tags:
+      - History
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorState'
+              example:
+                success: true
+                text: Hello World
+                cursor: 11
+                canUndo: true
+                canRedo: false
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '409':
+          description: History stack is empty
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: NOTHING_TO_REDO
+                message: History stack is empty
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedoRequest'
+            example: {}
+  /api/search:
+    post:
+      operationId: search
+      summary: البحث
+      description: النتائج مرتبة وغير متداخلة. لو الكلمة مش موجودة يرجع 200 مع count يساوي صفر وpositions فارغة.
+      tags:
+      - Analysis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+              example:
+                success: true
+                count: 1
+                positions:
+                - 0
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+            example:
+              query: Hello
+              caseSensitive: true
+  /api/replace:
+    post:
+      operationId: replace
+      summary: الاستبدال
+      description: لو replaceAll بقيمة false غيّر أول نتيجة فقط. النص البديل ممكن يكون فاضي. بعد التغيير المؤشر
+        في نهاية المستند. لو مفيش نتائج رجّع صفر من غير تغيير السجل.
+      tags:
+      - Analysis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplaceResponse'
+              example:
+                success: true
+                text: Hi World
+                cursor: 8
+                canUndo: true
+                canRedo: false
+                replacedCount: 1
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceRequest'
+            example:
+              oldText: Hello
+              newText: Hi
+              replaceAll: true
+              caseSensitive: true
+  /api/stats:
+    get:
+      operationId: stats
+      summary: إحصائيات النص
+      description: النص الحالي هو Hi World. احسب المسافات العادية فقط في spaces.
+      tags:
+      - Analysis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatsResponse'
+              example:
+                success: true
+                characters: 8
+                words: 2
+                lines: 1
+                spaces: 1
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+  /api/frequency:
+    get:
+      operationId: frequency
+      summary: تكرار الكلمات
+      description: كل كلمة مفتاح وعدد مرات ظهورها هو القيمة. ترتيب المفاتيح غير مهم.
+      tags:
+      - Analysis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrequencyResponse'
+              example:
+                success: true
+                frequency:
+                  Hi: 1
+                  World: 1
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+  /api/save:
+    post:
+      operationId: save
+      summary: حفظ المستند
+      description: احفظ النص الحالي. لو الاسم موجود وoverwrite بقيمة false، أرجع 409 مع FILE_EXISTS. أعد الطلب بقيمة
+        true بعد موافقة المستخدم.
+      tags:
+      - Files
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveResponse'
+              example:
+                success: true
+                filename: lecture1.txt
+                message: File saved successfully
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '409':
+          description: File already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: FILE_EXISTS
+                message: File already exists
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveRequest'
+            example:
+              filename: lecture1.txt
+              overwrite: false
+  /api/files:
+    get:
+      operationId: files
+      summary: قائمة الملفات
+      description: اعرض أسماء الملفات المتاحة داخل documents. المثال يفترض إن ده الملف الوحيد.
+      tags:
+      - Files
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FilesResponse'
+              example:
+                success: true
+                files:
+                - lecture1.txt
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+  /api/open:
+    post:
+      operationId: open
+      summary: فتح ملف
+      description: اقرأ الملف كاملًا الأول. عند النجاح استبدل محتوى القائمة وصفّر السجل والمؤشر. عند الفشل احتفظ
+        بالمستند الحالي.
+      tags:
+      - Files
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenResponse'
+              example:
+                success: true
+                text: Hi World
+                cursor: 0
+                canUndo: false
+                canRedo: false
+                filename: lecture1.txt
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INVALID_INPUT
+                message: Invalid request body
+        '404':
+          description: File not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: FILE_NOT_FOUND
+                message: File not found
+        '500':
+          description: Operation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                error: INTERNAL_ERROR
+                message: Operation failed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenRequest'
+            example:
+              filename: lecture1.txt
+components:
+  schemas:
+    EditorState:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - text
+      - cursor
+      - canUndo
+      - canRedo
+      properties:
+        success: &id003
+          type: boolean
+          enum:
+          - true
+        text: &id004
+          type: string
+        cursor: &id005
+          type: integer
+          minimum: 0
+        canUndo: &id001
+          type: boolean
+        canRedo: *id001
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - error
+      - message
+      properties:
+        success:
+          type: boolean
+          enum:
+          - false
+        error: &id002
+          type: string
+          minLength: 1
+        message: *id002
+    Filename:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{1,64}\.txt$
+      example: lecture1.txt
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - message
+      properties:
+        success: *id003
+        message: *id004
+    NewRequest:
+      type: object
+      additionalProperties: false
+      properties: {}
+    InsertRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - position
+      - text
+      properties:
+        position: *id005
+        text: *id002
+        deleteLength:
+          type: integer
+          minimum: 0
+          default: 0
+    DeleteRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - position
+      - length
+      properties:
+        position: *id005
+        length:
+          type: integer
+          minimum: 1
+    UndoRequest:
+      type: object
+      additionalProperties: false
+      properties: {}
+    RedoRequest:
+      type: object
+      additionalProperties: false
+      properties: {}
+    SearchResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - count
+      - positions
+      properties:
+        success: *id003
+        count: *id005
+        positions:
+          type: array
+          items: *id005
+    SearchRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - query
+      - caseSensitive
+      properties:
+        query: *id002
+        caseSensitive: *id001
+    ReplaceResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - text
+      - cursor
+      - canUndo
+      - canRedo
+      - replacedCount
+      properties:
+        success: *id003
+        text: *id004
+        cursor: *id005
+        canUndo: *id001
+        canRedo: *id001
+        replacedCount: *id005
+    ReplaceRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - oldText
+      - newText
+      - replaceAll
+      - caseSensitive
+      properties:
+        oldText: *id002
+        newText: *id004
+        replaceAll: *id001
+        caseSensitive: *id001
+    StatsResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - characters
+      - words
+      - lines
+      - spaces
+      properties:
+        success: *id003
+        characters: *id005
+        words: *id005
+        lines: *id005
+        spaces: *id005
+    FrequencyResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - frequency
+      properties:
+        success: *id003
+        frequency:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 1
+    SaveResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - filename
+      - message
+      properties:
+        success: *id003
+        filename:
+          $ref: '#/components/schemas/Filename'
+        message: *id004
+    SaveRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - filename
+      - overwrite
+      properties:
+        filename:
+          $ref: '#/components/schemas/Filename'
+        overwrite: *id001
+    FilesResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - files
+      properties:
+        success: *id003
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/Filename'
+    OpenResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - success
+      - text
+      - cursor
+      - canUndo
+      - canRedo
+      - filename
+      properties:
+        success: *id003
+        text: *id004
+        cursor: *id005
+        canUndo: *id001
+        canRedo: *id001
+        filename:
+          $ref: '#/components/schemas/Filename'
+    OpenRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - filename
+      properties:
+        filename:
+          $ref: '#/components/schemas/Filename'
