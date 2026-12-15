@@ -1,10 +1,11 @@
 import {Button} from "./Button"; 
-import  from "../data/massages";
+import {button} from "../data/massages/en.json";
 
+const d = button.Delete ; 
 export const DeleteButton = () => {
     return (
-        <Button variant="danger">
-            Delete
+        <Button variant="danger " shortcut="Ctrl+Z">
+            {d}
         </Button>
     )
 };
