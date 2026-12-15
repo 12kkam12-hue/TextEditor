@@ -1,0 +1,14 @@
+{
+    "Button": {
+        "Save": "Save",
+        "Delete": "Delete",
+        "Redo": "Redo",
+        "Undo": "Undo"
+    },
+    "SearchBar": {
+        "Placeholder": "Search"
+    },
+    "Editor": {
+        "Title": "This is the editor"   
+    }
+}

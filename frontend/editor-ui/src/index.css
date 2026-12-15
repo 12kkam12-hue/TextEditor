@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* الـ themes: كل theme مجموعة ألوان بس */
+:root,
+[data-theme="dark"] {
+  --bg: #12141a;
+  --surface: #1a1d26;
+  --text: #e6e8ee;
+  --muted: #8b90a0;
+  --accent: #8b8bff;
+  --border: #2a2e3b;
+}
+
+[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1c1e26;
+  --muted: #6b7080;
+  --accent: #5b5bf0;
+  --border: #e3e5ec;
+}
+[data-theme="dracula"] {
+  --bg: #282a36;
+  --surface: #343746;
+  --text: #f8f8f2;
+  --muted: #8f93a8;
+  --accent: #bd93f9;
+  --border: #44475a;
+}
+
+[data-theme="nord"] {
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --text: #eceff4;
+  --muted: #9aa5b8;
+  --accent: #88c0d0;
+  --border: #434c5e;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* هنا بنقول لـ Tailwind يعمل utilities من المتغيرات دي */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+}
