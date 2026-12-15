@@ -3,9 +3,8 @@ import { SaveButton } from "../components/SaveButton";
 import { RedoButton } from "../components/RedoButton";
 import { UndoButton } from "../components/UndoButton";
 import { SearchBar } from "../components/SearchBar";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { useTheme } from "../hooks/useTheme";
-
+import { ThemeToggle } from "../components/ThemeToggle";
 export const Header = () => {
   const { theme, setTheme, themes } = useTheme("dark");
 

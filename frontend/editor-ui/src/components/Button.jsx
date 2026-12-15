@@ -1,3 +1,4 @@
+import { trackMouse } from "../hooks/mouseGlow";
 export function Button({
   children,
   onClick,
@@ -30,7 +31,7 @@ export function Button({
     <button
       type="button"
       onClick={onClick}
-      onMouseMove={handleMouseMove}
+      onMouseMove={trackMouse}
       className={`${baseStyles} ${variants[variant] || variants.ghost} ${className}`}
     >
       {/* إضاءة تتبع حركة الماوس */}

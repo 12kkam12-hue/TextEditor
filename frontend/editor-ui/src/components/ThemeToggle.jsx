@@ -24,4 +24,4 @@ export function ThemeToggle({ theme, setTheme, themes }) {
       <span>{currentTheme.label}</span>
     </button>
   );
-}
+}   
