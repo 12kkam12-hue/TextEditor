@@ -28,7 +28,7 @@ int main() {
     assert(utils.replace("abc", "b", "", true, true) == "ac");
 
     assert(utils.countWords("Hi A\nB\tC") == 4);
-    assert(utils.countCharacters("Hi A\nB\tC") == 9);
+    assert(utils.countCharacters("Hi A\nB\tC") == 8);
     assert(utils.countLines("") == 0);
     assert(utils.countLines("one\ntwo") == 2);
     assert(utils.countSpaces("A\t B") == 1);
