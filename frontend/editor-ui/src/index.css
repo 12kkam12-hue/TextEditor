@@ -5,7 +5,7 @@
 [data-theme="dark"] {
   --bg: #12141a;
   --surface: #1a1d26;
-  --text: #e6e8ee;
+  --fg: #e6e8ee;
   --muted: #8b90a0;
   --accent: #8b8bff;
   --border: #2a2e3b;
@@ -14,15 +14,16 @@
 [data-theme="light"] {
   --bg: #fafafa;
   --surface: #ffffff;
-  --text: #1c1e26;
+  --fg: #1c1e26;
   --muted: #6b7080;
   --accent: #5b5bf0;
   --border: #e3e5ec;
 }
+
 [data-theme="dracula"] {
   --bg: #282a36;
   --surface: #343746;
-  --text: #f8f8f2;
+  --fg: #f8f8f2;
   --muted: #8f93a8;
   --accent: #bd93f9;
   --border: #44475a;
@@ -31,37 +32,64 @@
 [data-theme="nord"] {
   --bg: #2e3440;
   --surface: #3b4252;
-  --text: #eceff4;
+  --fg: #eceff4;
   --muted: #9aa5b8;
   --accent: #88c0d0;
   --border: #434c5e;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* هنا بنقول لـ Tailwind يعمل utilities من المتغيرات دي */
 @theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-text: var(--text);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
   --animate-float: float 18s ease-in-out infinite;
---animate-float-slow: float 26s ease-in-out infinite reverse;
---animate-rise: rise 0.5s ease-out both;
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(60px, -40px) scale(1.15); }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
+  --animate-float-slow: float 26s ease-in-out infinite reverse;
+  --animate-rise: rise 0.5s ease-out both;
 }
 
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
 
+  textarea::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  textarea::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted) 40%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
