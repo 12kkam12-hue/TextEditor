@@ -68,6 +68,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-fg: var(--fg);
+  --color-text: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
