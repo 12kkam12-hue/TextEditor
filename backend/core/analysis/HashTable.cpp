@@ -14,7 +14,7 @@ void HashTable::insertWord(const std::string& word){
 }
 int HashTable::getFrequency(const std::string& word) const{
     const std::size_t index = std::hash<std::string>{}(word) % buckets.size();
-    auto& bucket = buckets[index];
+    const auto& bucket = buckets[index];
     for(const auto& entry : bucket){
         if(entry.first == word){
             return entry.second;
