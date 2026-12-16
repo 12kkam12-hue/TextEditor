@@ -34,7 +34,7 @@ export function Button({
       onMouseMove={trackMouse}
       className={`${baseStyles} ${variants[variant] || variants.ghost} ${className}`}
     >
-      {/* إضاءة تتبع حركة الماوس */}
+    
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

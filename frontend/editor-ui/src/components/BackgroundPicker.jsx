@@ -5,7 +5,7 @@ import { Button } from "./Button";
 export function BackgroundPicker({ api }) {
   const [open, setOpen] = useState(false);
   const fileRef = useRef(null);
-  const { bg, setImageFromFile, clearImage, setDim, setBlur } = api;
+  const { bg, setFile, clear, setDim, setBlur } = api;
 
   return (
     <div className="relative">
@@ -19,16 +19,16 @@ export function BackgroundPicker({ api }) {
           <input
             ref={fileRef}
             type="file"
-            accept="image/*"
+            accept="image/*,video/mp4,video/webm"
             hidden
-            onChange={(e) => setImageFromFile(e.target.files?.[0])}
+            onChange={(e) => setFile(e.target.files?.[0])}
           />
           <div className="flex gap-2">
             <Button onClick={() => fileRef.current?.click()} className="flex-1 justify-center">
               <Upload className="w-4 h-4" /> Upload
             </Button>
-            {bg.image && (
-              <Button variant="danger" onClick={clearImage}>
+            {bg.src && (
+              <Button variant="danger" onClick={clear}>
                 <Trash2 className="w-4 h-4" />
               </Button>
             )}

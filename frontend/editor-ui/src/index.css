@@ -38,6 +38,15 @@
   --border: #434c5e;
 }
 
+[data-theme="station"] {
+  --bg: #0b1411;
+  --surface: #12201b;
+  --fg: #dcece3;
+  --muted: #7f9f8f;
+  --accent: #7bd9a4;
+  --border: #1f352b;
+}
+
 @keyframes float {
   0%,
   100% {
