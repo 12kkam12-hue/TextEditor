@@ -8,4 +8,8 @@ public:
     int getFrequency(const std::string& word) const;
     std::vector<std::pair<std::string,int>> entries() const;
     // Ziad: add buckets, collision handling and safe return-by-value.
+private:
+    using Entry = std::pair<std::string,int>;
+    std::vector<std::vector<Entry>> buckets = std::vector<std::vector<Entry>>(101);
+
 };
