@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { saveMedia, loadMedia, clearMedia } from "./bgStore";
 
 const KEY = "editor-bg";
-const DEFAULTS = { dim: 0.55, blur: 0 };
+
+const DEFAULTS = { dim: 0.55, blur: 0, panelBlur: 12 };
 
 const kindOf = (file) => (file.type.startsWith("video") ? "video" : "image");
 
@@ -26,7 +27,7 @@ export function useBackground() {
         url = URL.createObjectURL(file);
         setMedia({ src: url, kind: kindOf(file) });
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
@@ -34,16 +35,15 @@ export function useBackground() {
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(settings));
-    } catch {
-      /* تجاهل */
-    }
-  }, [settings]);
+    document.documentElement.style.setProperty(
+      "--panel-blur",
+      `${settings.panelBlur}px`
+    );
+  }, [settings.panelBlur]);
 
   const setFile = async (file) => {
     if (!file) return;
-    await saveMedia(file).catch(() => {});
+    await saveMedia(file).catch(() => { });
     if (media.src) URL.revokeObjectURL(media.src);
     setMedia({ src: URL.createObjectURL(file), kind: kindOf(file) });
   };
@@ -51,7 +51,7 @@ export function useBackground() {
   const clear = () => {
     if (media.src) URL.revokeObjectURL(media.src);
     setMedia({ src: "", kind: "" });
-    clearMedia().catch(() => {});
+    clearMedia().catch(() => { });
   };
 
   return {
@@ -60,5 +60,6 @@ export function useBackground() {
     clear,
     setDim: (dim) => setSettings((s) => ({ ...s, dim })),
     setBlur: (blur) => setSettings((s) => ({ ...s, blur })),
+    setPanelBlur: (panelBlur) => setSettings((s) => ({ ...s, panelBlur })),
   };
 }

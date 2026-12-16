@@ -5,8 +5,7 @@ import { Button } from "./Button";
 export function BackgroundPicker({ api }) {
   const [open, setOpen] = useState(false);
   const fileRef = useRef(null);
-  const { bg, setFile, clear, setDim, setBlur } = api;
-
+  const { bg, setFile, clear, setDim, setBlur, setPanelBlur } = api;
   return (
     <div className="relative">
       <Button onClick={() => setOpen((o) => !o)}>
@@ -35,11 +34,11 @@ export function BackgroundPicker({ api }) {
           </div>
 
           <label className="block text-xs text-muted">
-            Dim ({Math.round(bg.dim * 100)}%)
+            Editor blur ({bg.panelBlur}px)
             <input
-              type="range" min="0" max="1" step="0.05"
-              value={bg.dim}
-              onChange={(e) => setDim(+e.target.value)}
+              type="range" min="0" max="40" step="1"
+              value={bg.panelBlur}
+              onChange={(e) => setPanelBlur(+e.target.value)}
               className="w-full accent-[var(--accent)]"
             />
           </label>

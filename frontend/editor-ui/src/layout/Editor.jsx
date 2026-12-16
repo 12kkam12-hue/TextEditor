@@ -8,7 +8,7 @@ export const Editor = () => {
     <main className="flex-1 w-full flex flex-col px-4 py-6">
       <div
         onMouseMove={trackMouse}
-        className="group relative flex-1 w-full max-w-4xl mx-auto flex flex-col rounded-lg bg-surface/60 backdrop-blur-md border border-border overflow-hidden animate-rise transition-shadow duration-300 focus-within:shadow-[0_0_40px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+        className="group relative flex-1 w-full max-w-4xl mx-auto flex flex-col rounded-2xl bg-surface/60 glass border border-border overflow-hidden animate-rise transition-shadow duration-300 focus-within:shadow-[0_0_40px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
       >
         {/* إضاءة تتبع الماوس */}
         <span

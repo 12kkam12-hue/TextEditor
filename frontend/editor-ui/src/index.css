@@ -103,3 +103,7 @@
     background-clip: content-box;
   }
 }
+.glass {
+  backdrop-filter: blur(var(--panel-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--panel-blur, 12px));
+} 
