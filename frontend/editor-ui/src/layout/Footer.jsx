@@ -1,20 +1,34 @@
-export const Footer = () => {
+import { Clock3, Minus, Plus } from "lucide-react";
+export function Footer({ editor, zoom, setZoom }) {
+  const text = editor.getText({ blockSeparator: "\n" });
+  const words = text.match(/\S+/g)?.length || 0;
   return (
-    <footer className="w-full flex flex-wrap items-center justify-between gap-4 px-4 py-2 bg-surface border-t border-border text-xs text-muted select-none">
-      {/* يسار الشريط: عدد الكلمات + السطر والعمود */}
-      <div className="flex items-center gap-2 font-mono">
-        <span>66 words</span>
-        <span aria-hidden="true">·</span>
-        <span>Ln 1, Col 1</span>
-      </div>
-
-      {/* يمين الشريط: عدد الحروف + الترميز */}
-      <div className="flex items-center gap-3 font-mono">
-        <span>439 chars</span>
-        <span className="px-1.5 py-0.5 rounded bg-bg border border-border/70 text-[11px] text-text/80">
-          UTF-8
-        </span>
+    <footer>
+      <span>{words} words</span>·
+      <span>{Array.from(text).length} characters</span>
+      <span className="time">
+        <Clock3 />
+        {Math.ceil(words / 200)} min read
+      </span>
+      <div className="zoom">
+        <button
+          aria-label="Zoom out"
+          disabled={zoom <= 70}
+          onClick={() => setZoom(zoom - 10)}
+        >
+          <Minus />
+        </button>
+        <button title="Reset zoom" onClick={() => setZoom(100)}>
+          {zoom}%
+        </button>
+        <button
+          aria-label="Zoom in"
+          disabled={zoom >= 160}
+          onClick={() => setZoom(zoom + 10)}
+        >
+          <Plus />
+        </button>
       </div>
     </footer>
   );
-};
+}

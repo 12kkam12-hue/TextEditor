@@ -29,13 +29,6 @@ export function Background({ src, kind, dim = 0.55, blur = 0 }) {
         />
       )}
 
-      {/* الـ aurora بس لما مفيش خلفية، عشان متغطيش على الفيديو */}
-      {!src && (
-        <>
-          <div className="absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-accent/20 blur-3xl animate-float motion-reduce:animate-none" />
-          <div className="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-accent/10 blur-3xl animate-float-slow motion-reduce:animate-none" />
-        </>
-      )}
     </div>
   );
 }

@@ -13,6 +13,5 @@ export default defineConfig({
       },
     },
   },
-  devtools: { apply: 'serve' },
   plugins: [react(), tailwindcss()],
 })

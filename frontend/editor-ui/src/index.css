@@ -106,4 +106,381 @@
 .glass {
   backdrop-filter: blur(var(--panel-blur, 12px));
   -webkit-backdrop-filter: blur(var(--panel-blur, 12px));
-} 
+}
+[data-theme="light"] {
+  --bg: #f3f6f5;
+  --fg: #1b3030;
+  --accent: #087e71;
+  --border: #dce5e3;
+  --muted: #637675;
+}
+body {
+  font:
+    14px "Inter Variable",
+    sans-serif;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+button,
+header,
+footer,
+.brand,
+.status,
+.tools,
+.time,
+.zoom,
+#find:popover-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button {
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  transition: background 0.15s;
+}
+button:enabled:hover,
+button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+header,
+footer,
+.tools,
+article,
+[popover] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  padding: 0 3%;
+  z-index: 5;
+}
+header {
+  top: 0;
+  height: 70px;
+  border-width: 0 0 1px;
+}
+.brand {
+  font-weight: 730;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.brand b {
+  background: #097d70;
+  color: white;
+  border-radius: 11px;
+  padding: 8px;
+}
+.brand svg {
+  width: 23px;
+  height: 23px;
+}
+i {
+  height: 22px;
+  width: 1px;
+  background: var(--border);
+  margin: 0 6px;
+  flex: none;
+}
+header i {
+  margin: 0 13px;
+  height: 26px;
+}
+.name {
+  field-sizing: content;
+  max-width: 30vw;
+  min-width: 55px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.status {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 10px;
+  gap: 5px;
+}
+.status svg {
+  color: var(--accent);
+}
+.save {
+  background: #097d70;
+  color: white;
+  padding: 0 17px;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 9px;
+  border-radius: 9px;
+}
+.save:enabled:hover {
+  background: #066457;
+  color: white;
+}
+[popover] {
+  inset: 62px 3% auto auto;
+  width: min(320px, 94vw);
+  border-radius: 12px;
+  padding: 15px;
+  color: var(--fg);
+  box-shadow: 0 12px 40px #102f3020;
+  max-height: 80dvh;
+}
+#settings:popover-open {
+  display: grid;
+  gap: 12px;
+}
+#settings button {
+  justify-content: flex-start;
+}
+#settings select,
+#find input {
+  background: var(--bg);
+  padding: 7px;
+  border-radius: 6px;
+  min-width: 0;
+}
+main {
+  width: min(960px, 96%);
+  margin: auto;
+  padding: 94px 0 85px;
+}
+.tools,
+article {
+  box-shadow:
+    0 3px 10px #15373207,
+    0 1px 2px #15373206;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+.tools {
+  position: sticky;
+  top: 83px;
+  z-index: 3;
+  padding: 10px;
+  gap: 3px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tools select {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px;
+}
+option {
+  background: var(--surface);
+  color: var(--fg);
+}
+article {
+  overflow: hidden;
+  width: min(880px, 100%);
+  margin: auto;
+}
+article img {
+  width: 100%;
+  height: clamp(110px, 15vw, 160px);
+  object-fit: cover;
+  object-position: 65%;
+}
+.tiptap {
+  padding: 38px 9% 80px;
+  min-height: 58vh;
+  font-size: calc(17px * var(--zoom));
+  line-height: 1.8;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.tiptap p {
+  margin: 0 0 1em;
+}
+.tiptap h1,
+.tiptap h2,
+.tiptap h3,
+.tiptap h4,
+.tiptap h5,
+.tiptap h6 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 1em 0 0.5em;
+  font-size: 1.2em;
+}
+.tiptap h1 {
+  font-size: 2.65em;
+}
+.tiptap h2 {
+  font-size: 1.65em;
+}
+.tiptap h3 {
+  font-size: 1.4em;
+}
+.tiptap > :first-child {
+  margin-top: 0;
+}
+.tiptap mark {
+  background: #ffe4a1;
+  border-radius: 4px;
+  color: #243832;
+  padding: 1px 2px;
+}
+.tiptap ul,
+.tiptap ol {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
+.tiptap ol {
+  list-style: decimal;
+}
+.tiptap li::marker,
+.tiptap a {
+  color: var(--accent);
+}
+.tiptap a {
+  text-decoration: underline;
+}
+.tiptap li p {
+  margin: 0 0 0.25em;
+}
+.tiptap blockquote {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 1em;
+  font-style: italic;
+  margin: 1.6em 0;
+}
+.tiptap pre {
+  white-space: pre-wrap;
+  background: var(--bg);
+  padding: 1em;
+}
+.tiptap p:only-child:has(> br:only-child):before {
+  content: "Start writing…";
+  pointer-events: none;
+  color: var(--muted);
+  float: left;
+  height: 0;
+}
+footer {
+  bottom: 0;
+  height: 44px;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 14px;
+  border-width: 1px 0 0;
+}
+footer svg {
+  width: 15px;
+}
+.zoom {
+  margin-left: auto;
+  gap: 1px;
+}
+.focused header,
+.focused footer {
+  display: none;
+}
+.focused main {
+  padding-top: 15px;
+}
+.focused .tools {
+  top: 8px;
+}
+@media (max-width: 980px) {
+  .tools {
+    justify-content: start;
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .tools > * {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 700px) {
+  .status,
+  .brand,
+  .time,
+  header i,
+  .save span,
+  .tools i {
+    display: none;
+  }
+  header {
+    height: 56px;
+    gap: 2px;
+  }
+  .name {
+    margin-right: auto;
+    max-width: 42vw;
+  }
+  .save {
+    padding: 0 10px;
+    margin-left: 3px;
+  }
+  main {
+    padding-top: 65px;
+  }
+  .tools {
+    top: 59px;
+    margin-bottom: 10px;
+    padding: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1px;
+  }
+  .tools button {
+    min-width: 31px;
+  }
+  .tiptap {
+    padding: 25px 6% 50px;
+    font-size: calc(16px * var(--zoom));
+  }
+  .tiptap h1 {
+    font-size: 2em;
+  }
+  footer {
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 550px) {
+  .tools {
+    position: relative;
+    top: auto;
+  }
+}
+html {
+  scroll-padding: 165px 0 60px;
+}
+@media (max-width: 700px) {
+  .status[role="status"]:has(svg) {
+    display: none;
+  }
+  .status:not(:has(svg)) {
+    display: block;
+    position: fixed;
+    bottom: 45px;
+    background: var(--surface);
+    color: var(--fg);
+    padding: 4px;
+  }
+}

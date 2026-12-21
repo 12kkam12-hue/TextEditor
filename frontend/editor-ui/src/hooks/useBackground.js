@@ -27,7 +27,7 @@ export function useBackground() {
         url = URL.createObjectURL(file);
         setMedia({ src: url, kind: kindOf(file) });
       })
-      .catch(() => { });
+      .catch(() => {});
     return () => {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
@@ -35,23 +35,28 @@ export function useBackground() {
   }, []);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(settings));
+    } catch {
+      /* session only */
+    }
     document.documentElement.style.setProperty(
       "--panel-blur",
-      `${settings.panelBlur}px`
+      `${settings.panelBlur}px`,
     );
-  }, [settings.panelBlur]);
+  }, [settings]);
 
   const setFile = async (file) => {
     if (!file) return;
-    await saveMedia(file).catch(() => { });
+    await saveMedia(file).catch(() => {});
     if (media.src) URL.revokeObjectURL(media.src);
     setMedia({ src: URL.createObjectURL(file), kind: kindOf(file) });
   };
 
-  const clear = () => {
+  const clear = async () => {
+    await clearMedia().catch(() => {});
     if (media.src) URL.revokeObjectURL(media.src);
     setMedia({ src: "", kind: "" });
-    clearMedia().catch(() => { });
   };
 
   return {

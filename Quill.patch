@@ -1,0 +1,2258 @@
+diff --git a/frontend/editor-ui/index.html b/frontend/editor-ui/index.html
+index 717e719..0dd34cb 100644
+--- a/frontend/editor-ui/index.html
++++ b/frontend/editor-ui/index.html
+@@ -3,9 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+-    <title>Text Editor</title>
++    <title>Quill · Text Editor</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/frontend/editor-ui/package-lock.json b/frontend/editor-ui/package-lock.json
+index a2d561a..d3f13c9 100644
+--- a/frontend/editor-ui/package-lock.json
++++ b/frontend/editor-ui/package-lock.json
+@@ -8,7 +8,12 @@
+       "name": "editor-ui",
+       "version": "0.0.0",
+       "dependencies": {
++        "@fontsource-variable/inter": "^5.3.2",
+         "@tailwindcss/vite": "^4.3.5",
++        "@tiptap/extension-highlight": "^3.35.3",
++        "@tiptap/extension-text-align": "^3.35.3",
++        "@tiptap/react": "^3.35.3",
++        "@tiptap/starter-kit": "^3.35.3",
+         "lucide-react": "^1.92.0",
+         "react": "^19.3.1",
+         "react-dom": "^19.3.1",
+@@ -638,6 +643,43 @@
+         "node": "^20.19.0 || ^22.13.0 || >=24"
+       }
+     },
++    "node_modules/@floating-ui/core": {
++      "version": "1.8.1",
++      "resolved": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.1.tgz",
++      "integrity": "sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==",
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@floating-ui/utils": "^0.2.13"
++      }
++    },
++    "node_modules/@floating-ui/dom": {
++      "version": "1.8.1",
++      "resolved": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.1.tgz",
++      "integrity": "sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==",
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@floating-ui/core": "^1.8.1",
++        "@floating-ui/utils": "^0.2.13"
++      }
++    },
++    "node_modules/@floating-ui/utils": {
++      "version": "0.2.13",
++      "resolved": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.13.tgz",
++      "integrity": "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==",
++      "license": "MIT",
++      "optional": true
++    },
++    "node_modules/@fontsource-variable/inter": {
++      "version": "5.3.2",
++      "resolved": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz",
++      "integrity": "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==",
++      "license": "OFL-1.1",
++      "funding": {
++        "url": "https://github.com/sponsors/ayuhito"
++      }
++    },
+     "node_modules/@humanfs/core": {
+       "version": "0.19.2",
+       "resolved": "https://registry.npmjs.org/@humanfs/core/-/core-0.19.2.tgz",
+@@ -1476,6 +1518,462 @@
+         "vite": "^5.2.0 || ^6 || ^7 || ^8"
+       }
+     },
++    "node_modules/@tiptap/core": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/core/-/core-3.35.3.tgz",
++      "integrity": "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-blockquote": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-blockquote/-/extension-blockquote-3.35.3.tgz",
++      "integrity": "sha512-qkdphFSgYENgiBF1o8YQ514b70v7Dj5DC7eZXInnkxORl76iKBc0Oz2/Hqj3JfLsAJR1dqwVRAwo/s5j6P26LA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-bold": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-bold/-/extension-bold-3.35.3.tgz",
++      "integrity": "sha512-462Ltz2x7UarED5Zr+mKc4oa4Jk6UrPsPdjvv0RrnhGwvIc76cLULMojZFfuagPXeIGjAGV5boRWmeSVNr1ggA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-bubble-menu": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-bubble-menu/-/extension-bubble-menu-3.35.3.tgz",
++      "integrity": "sha512-U7PSIwF7g/S/IjaxffPixFXch5amy0vrusM8E8Mb4hjJeLbT/ONv0R3Q+rj+3Woql7wcD6DE3kAAM/gY1jwM3A==",
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "@floating-ui/dom": "^1.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-bullet-list": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-bullet-list/-/extension-bullet-list-3.35.3.tgz",
++      "integrity": "sha512-BAFJVagHT/SOLi/7qWQCpS6urOD3+ZvccKVOZ7YEBD9bmYE8MqtRDCu274J/WefTxHtiM1NzmHICnA/OFyFevg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extension-list": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-code": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-code/-/extension-code-3.35.3.tgz",
++      "integrity": "sha512-EHo7wJ0Jlzf/4pmBRtzB22F2cPshuzinZdIwPaezUq+em7JWLDjHewYH2tKg+nyph5QvrBLBrz1OjYt4SVMVjQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-code-block": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-code-block/-/extension-code-block-3.35.3.tgz",
++      "integrity": "sha512-jRv53z5KjR9OvQSLMhBWGmYcSasAU2DIGCH3B0mAl/YR7dfvooo2djrbbsaV5w2X2uQGge61sXMYsVgseBgP8w==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-document": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-document/-/extension-document-3.35.3.tgz",
++      "integrity": "sha512-vfWnaRDLfMWyc4L4FeqN9zsbXIXkUVnlpMzJ4bWuwS/awYveYIO1XIMxwpcRNHSdCyfc5DxNcIN1lS5Cny+Vhw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-dropcursor": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-dropcursor/-/extension-dropcursor-3.35.3.tgz",
++      "integrity": "sha512-H8LJSLc/ytGH50Dv09hYILe6Dbjkw2lqtgA89SPodS8MFcZhfESWF7vS/ymxYU8bYl53o3/jrCLaO+hC9hz+fQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extensions": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-floating-menu": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-floating-menu/-/extension-floating-menu-3.35.3.tgz",
++      "integrity": "sha512-Lu8Y91DPQ8VwuoGmyB3eNOFRQVKEBNoIN+oEjLtCgp/FwYbredTpWxYRFUYTpWP5gdyd2dSPBO9v5slE25Ly0w==",
++      "license": "MIT",
++      "optional": true,
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@floating-ui/dom": "^1.0.0",
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-gapcursor": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-gapcursor/-/extension-gapcursor-3.35.3.tgz",
++      "integrity": "sha512-IJFgGC8P+VYa9e2gawTJmoK477GGQPkCeSQg7LGiamK4NHsmRlu/T6qKeeFxpm6r3wmReZGAb19mDhn0t58h6Q==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extensions": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-hard-break": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-hard-break/-/extension-hard-break-3.35.3.tgz",
++      "integrity": "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-heading": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-heading/-/extension-heading-3.35.3.tgz",
++      "integrity": "sha512-Uxnnt2k0yDU+n7t7Ir9ph3qqFmEIAskJTwNc4e4iB3RjxRMuv+Jcc304YIZW8LXXT68v78VA9uq94qKK1QpEAw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-highlight": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-highlight/-/extension-highlight-3.35.3.tgz",
++      "integrity": "sha512-L3Tzyqn5nRfSnjEbvPLM2PxyGy9Hp4nXE5j0aOvjalc+dduqnXLOhjUoJYztaGi03O51cKSkfIZodrYaR6TdAg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-horizontal-rule": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-horizontal-rule/-/extension-horizontal-rule-3.35.3.tgz",
++      "integrity": "sha512-UVbduWvA3tqhu/fQqHrfEG8VrC9YxhKXj5tZjHM/hxhL2kCNEajP3l25KW5BL80Tb3JK5wf+83Jtv9zWGo2BjA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-italic": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-italic/-/extension-italic-3.35.3.tgz",
++      "integrity": "sha512-22dQ/mK6wa81lICPfJnd8XRXjZUix+uZDrOo7B6eg3G9enuPbwEhXVvKr97vcN25Fqa1XitV6L4KgpMnEsKkXQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-link": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-link/-/extension-link-3.35.3.tgz",
++      "integrity": "sha512-Yb9l2EqH0Mu475m/bvnUVBWXo/ZQrmi3ZAco0jAOlVflwZ03/XHIQs3i5n43UUufuYSAyiiKdYDYy02tiQ0JoQ==",
++      "license": "MIT",
++      "dependencies": {
++        "linkifyjs": "^4.3.3"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-list": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-list/-/extension-list-3.35.3.tgz",
++      "integrity": "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-list-item": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-list-item/-/extension-list-item-3.35.3.tgz",
++      "integrity": "sha512-2oPpCjmjjEwZBP6TQCQkws7BIEFILoH16E1c8q9ngTTAq34Vo5p1USi/MMM4Kp4tI6K+97GDXgQOEb89x7YO9A==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extension-list": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-list-keymap": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-list-keymap/-/extension-list-keymap-3.35.3.tgz",
++      "integrity": "sha512-9woalZJOHSyD+Zpe9UD7VjxTgmFdyMhsC6TnaHLkNqJnL/Mmp7wt1WkjJE82HXQzElBSQKuzcp3wtVXMUC/9JQ==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extension-list": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-ordered-list": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-ordered-list/-/extension-ordered-list-3.35.3.tgz",
++      "integrity": "sha512-GPU2HCYJgH+HwcMwX2AVMlKwZQi9tmT8HGI0kohAcF3rEDX0mKOSQX0MWGljJDyYV9YFpw/hYD77Zjof62DqDg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/extension-list": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-paragraph": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-paragraph/-/extension-paragraph-3.35.3.tgz",
++      "integrity": "sha512-k1WtcSDCNqnSI2ceuIaXdnQqirQ/My4bajCfynVKL1Jpjr4Tm0Wk/C9+ul7yQeolcr1nYJRAXp3Dyh9q3HX8Ew==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-strike": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-strike/-/extension-strike-3.35.3.tgz",
++      "integrity": "sha512-w+sAF+0DKTTYpigcSysjCeZ6/aw6RLexIybp9NUJg/hKugOU5Xb05ZpeUyFCWl1OkZICsqkTPPnL/kTmNtKhnA==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-text": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-text/-/extension-text-3.35.3.tgz",
++      "integrity": "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-text-align": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-text-align/-/extension-text-align-3.35.3.tgz",
++      "integrity": "sha512-52DIubjvadA9JSutprLkCTA1fzWv8291ANCkJpichsan7e28oe9244ptCVG2bjx0OdqUNF+3NToLlueqUiVkag==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extension-underline": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extension-underline/-/extension-underline-3.35.3.tgz",
++      "integrity": "sha512-1lP5TZil1Kbf4PmHYFKgKdCt0HguHUxaDtOot7IFJp5SY1iuyVowuamvx2EwAdSU+QYt3AzW6xK8JmaDFYPCMg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/extensions": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/extensions/-/extensions-3.35.3.tgz",
++      "integrity": "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      }
++    },
++    "node_modules/@tiptap/pm": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/pm/-/pm-3.35.3.tgz",
++      "integrity": "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-changeset": "^2.4.4",
++        "prosemirror-commands": "^1.7.2",
++        "prosemirror-dropcursor": "^1.8.4",
++        "prosemirror-gapcursor": "^1.4.1",
++        "prosemirror-history": "^1.5.1",
++        "prosemirror-inputrules": "^1.5.1",
++        "prosemirror-keymap": "^1.2.3",
++        "prosemirror-model": "^1.25.12",
++        "prosemirror-schema-list": "^1.5.1",
++        "prosemirror-state": "^1.4.4",
++        "prosemirror-tables": "^1.8.5",
++        "prosemirror-transform": "^1.12.2",
++        "prosemirror-view": "^1.42.6"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      }
++    },
++    "node_modules/@tiptap/react": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/react/-/react-3.35.3.tgz",
++      "integrity": "sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/use-sync-external-store": "^0.0.6",
++        "fast-equals": "^5.3.3",
++        "use-sync-external-store": "^1.4.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      },
++      "optionalDependencies": {
++        "@tiptap/extension-bubble-menu": "3.35.3",
++        "@tiptap/extension-floating-menu": "3.35.3"
++      },
++      "peerDependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/pm": "3.35.3",
++        "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0",
++        "@types/react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0",
++        "react": "^17.0.0 || ^18.0.0 || ^19.0.0",
++        "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0"
++      }
++    },
++    "node_modules/@tiptap/starter-kit": {
++      "version": "3.35.3",
++      "resolved": "https://registry.npmjs.org/@tiptap/starter-kit/-/starter-kit-3.35.3.tgz",
++      "integrity": "sha512-0cd72+ObEXmJHpnbuEuS76YGz208gIjT95jL/LjlkhV/YH4snWYBIbaM1RVCNjOz7oHGnQ+T4vYnt5iZE3XlWA==",
++      "license": "MIT",
++      "dependencies": {
++        "@tiptap/core": "3.35.3",
++        "@tiptap/extension-blockquote": "3.35.3",
++        "@tiptap/extension-bold": "3.35.3",
++        "@tiptap/extension-bullet-list": "3.35.3",
++        "@tiptap/extension-code": "3.35.3",
++        "@tiptap/extension-code-block": "3.35.3",
++        "@tiptap/extension-document": "3.35.3",
++        "@tiptap/extension-dropcursor": "3.35.3",
++        "@tiptap/extension-gapcursor": "3.35.3",
++        "@tiptap/extension-hard-break": "3.35.3",
++        "@tiptap/extension-heading": "3.35.3",
++        "@tiptap/extension-horizontal-rule": "3.35.3",
++        "@tiptap/extension-italic": "3.35.3",
++        "@tiptap/extension-link": "3.35.3",
++        "@tiptap/extension-list": "3.35.3",
++        "@tiptap/extension-list-item": "3.35.3",
++        "@tiptap/extension-list-keymap": "3.35.3",
++        "@tiptap/extension-ordered-list": "3.35.3",
++        "@tiptap/extension-paragraph": "3.35.3",
++        "@tiptap/extension-strike": "3.35.3",
++        "@tiptap/extension-text": "3.35.3",
++        "@tiptap/extension-underline": "3.35.3",
++        "@tiptap/extensions": "3.35.3",
++        "@tiptap/pm": "3.35.3"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/ueberdosis"
++      }
++    },
+     "node_modules/@types/estree": {
+       "version": "1.0.11",
+       "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+@@ -1494,7 +1992,6 @@
+       "version": "19.3.4",
+       "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+       "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+-      "devOptional": true,
+       "license": "MIT",
+       "dependencies": {
+         "csstype": "^3.2.2"
+@@ -1504,12 +2001,17 @@
+       "version": "19.3.0",
+       "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+       "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+-      "dev": true,
+       "license": "MIT",
+       "peerDependencies": {
+         "@types/react": "^19.3.0"
+       }
+     },
++    "node_modules/@types/use-sync-external-store": {
++      "version": "0.0.6",
++      "resolved": "https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz",
++      "integrity": "sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==",
++      "license": "MIT"
++    },
+     "node_modules/@vitejs/devtools": {
+       "version": "0.9.2",
+       "resolved": "https://registry.npmjs.org/@vitejs/devtools/-/devtools-0.9.2.tgz",
+@@ -1844,7 +2346,6 @@
+       "version": "3.2.4",
+       "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+       "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+-      "devOptional": true,
+       "license": "MIT"
+     },
+     "node_modules/debug": {
+@@ -2190,6 +2691,15 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/fast-equals": {
++      "version": "5.4.8",
++      "resolved": "https://registry.npmjs.org/fast-equals/-/fast-equals-5.4.8.tgz",
++      "integrity": "sha512-aQ2OHUgvlAydFy2mKLcUMWZNcFo4zUTBv2s+76hzCGfcYH0s+ZKEDUWTe21eEYBLlxbJBm8QOP77LV0YqZdNsg==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=6.0.0"
++      }
++    },
+     "node_modules/fast-json-stable-stringify": {
+       "version": "2.1.0",
+       "resolved": "https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz",
+@@ -2790,6 +3300,12 @@
+         "url": "https://opencollective.com/parcel"
+       }
+     },
++    "node_modules/linkifyjs": {
++      "version": "4.4.0",
++      "resolved": "https://registry.npmjs.org/linkifyjs/-/linkifyjs-4.4.0.tgz",
++      "integrity": "sha512-InTexvtbai+2c+dEVGcc6O6P2DMVIiwD9a/i4zFroazOIYLOS6FSVmAJ7kFeumnCMx6/gQqNAkbUvgMubV4+MA==",
++      "license": "MIT"
++    },
+     "node_modules/local-pkg": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/local-pkg/-/local-pkg-2.0.0.tgz",
+@@ -3005,6 +3521,12 @@
+         "node": ">= 0.8.0"
+       }
+     },
++    "node_modules/orderedmap": {
++      "version": "2.1.1",
++      "resolved": "https://registry.npmjs.org/orderedmap/-/orderedmap-2.1.1.tgz",
++      "integrity": "sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==",
++      "license": "MIT"
++    },
+     "node_modules/p-limit": {
+       "version": "3.1.0",
+       "resolved": "https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz",
+@@ -3156,6 +3678,145 @@
+         "node": ">= 0.8.0"
+       }
+     },
++    "node_modules/prosemirror-changeset": {
++      "version": "2.4.7",
++      "resolved": "https://registry.npmjs.org/prosemirror-changeset/-/prosemirror-changeset-2.4.7.tgz",
++      "integrity": "sha512-wuLDAOplnfuxc6Xo9AOiRdyIol3ccFS3Ys9jv+1u8osnqdMjgmK8BljtT77wDB0m/c7qVN3AOg5Tu0fo7bsfYg==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-transform": "^1.0.0"
++      }
++    },
++    "node_modules/prosemirror-commands": {
++      "version": "1.7.2",
++      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
++      "integrity": "sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-model": "^1.0.0",
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-transform": "^1.10.2"
++      }
++    },
++    "node_modules/prosemirror-dropcursor": {
++      "version": "1.8.4",
++      "resolved": "https://registry.npmjs.org/prosemirror-dropcursor/-/prosemirror-dropcursor-1.8.4.tgz",
++      "integrity": "sha512-VmKxhcA6a+h5oPSYmfF1ZNeQqPbyYaIxqZsKqeYCyTlPtrjUgNaHL3P8vVaO19oqAV0zuaM/axkowZHrB1P3Tg==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-transform": "^1.1.0",
++        "prosemirror-view": "^1.1.0"
++      }
++    },
++    "node_modules/prosemirror-gapcursor": {
++      "version": "1.4.1",
++      "resolved": "https://registry.npmjs.org/prosemirror-gapcursor/-/prosemirror-gapcursor-1.4.1.tgz",
++      "integrity": "sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-keymap": "^1.0.0",
++        "prosemirror-model": "^1.0.0",
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-view": "^1.0.0"
++      }
++    },
++    "node_modules/prosemirror-history": {
++      "version": "1.5.3",
++      "resolved": "https://registry.npmjs.org/prosemirror-history/-/prosemirror-history-1.5.3.tgz",
++      "integrity": "sha512-eVxyydMxDLDud1kfuLjv6TgNeu0gsjoSSZC88gRlZezUblmfhOjPPBI2Xe26619EwlO/0vdeeyio7DQTXj8GrA==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-state": "^1.2.2",
++        "prosemirror-transform": "^1.0.0",
++        "prosemirror-view": "^1.31.0",
++        "rope-sequence": "^1.3.0"
++      }
++    },
++    "node_modules/prosemirror-inputrules": {
++      "version": "1.7.0",
++      "resolved": "https://registry.npmjs.org/prosemirror-inputrules/-/prosemirror-inputrules-1.7.0.tgz",
++      "integrity": "sha512-8osbijqTD9BtFWbtWbrJ47zvwwiC4/+Y993VzCKRYjPw3jK+CixvRlFu7UgT6mExqPnu12WOh+IF9l6921vqhA==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-transform": "^1.0.0"
++      }
++    },
++    "node_modules/prosemirror-keymap": {
++      "version": "1.2.3",
++      "resolved": "https://registry.npmjs.org/prosemirror-keymap/-/prosemirror-keymap-1.2.3.tgz",
++      "integrity": "sha512-4HucRlpiLd1IPQQXNqeo81BGtkY8Ai5smHhKW9jjPKRc2wQIxksg7Hl1tTI2IfT2B/LgX6bfYvXxEpJl7aKYKw==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-state": "^1.0.0",
++        "w3c-keyname": "^2.2.0"
++      }
++    },
++    "node_modules/prosemirror-model": {
++      "version": "1.25.13",
++      "resolved": "https://registry.npmjs.org/prosemirror-model/-/prosemirror-model-1.25.13.tgz",
++      "integrity": "sha512-MlDMWGjYXaYOeCiO17jcybntCOzPnN+97U0809ke2QsgPtxW3n5/sD6ZKyJONUgMw1iP93ohZTjeKjnRJ7L6kQ==",
++      "license": "MIT",
++      "dependencies": {
++        "orderedmap": "^2.0.0"
++      }
++    },
++    "node_modules/prosemirror-schema-list": {
++      "version": "1.6.1",
++      "resolved": "https://registry.npmjs.org/prosemirror-schema-list/-/prosemirror-schema-list-1.6.1.tgz",
++      "integrity": "sha512-QiL/QjgCWr+3Mhukm48E5d3XCC8lVEIanixGkXbWKUyxCUGy4ntVffFapmMwQ4vxhZw+8i7117W2N6FSyqyWfA==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-model": "^1.0.0",
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-transform": "^1.7.3"
++      }
++    },
++    "node_modules/prosemirror-state": {
++      "version": "1.4.4",
++      "resolved": "https://registry.npmjs.org/prosemirror-state/-/prosemirror-state-1.4.4.tgz",
++      "integrity": "sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-model": "^1.0.0",
++        "prosemirror-transform": "^1.0.0",
++        "prosemirror-view": "^1.27.0"
++      }
++    },
++    "node_modules/prosemirror-tables": {
++      "version": "1.8.5",
++      "resolved": "https://registry.npmjs.org/prosemirror-tables/-/prosemirror-tables-1.8.5.tgz",
++      "integrity": "sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-keymap": "^1.2.3",
++        "prosemirror-model": "^1.25.4",
++        "prosemirror-state": "^1.4.4",
++        "prosemirror-transform": "^1.10.5",
++        "prosemirror-view": "^1.41.4"
++      }
++    },
++    "node_modules/prosemirror-transform": {
++      "version": "1.13.0",
++      "resolved": "https://registry.npmjs.org/prosemirror-transform/-/prosemirror-transform-1.13.0.tgz",
++      "integrity": "sha512-vWI7Z5+bhUhc7Ntx4zLAUKKUMTMBEFtDXLU33fiWqOcyq3TMZhB0TRtQwWVVJPf45rGAB6DRxc26EJa+PaGdAA==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-model": "^1.21.0"
++      }
++    },
++    "node_modules/prosemirror-view": {
++      "version": "1.44.4",
++      "resolved": "https://registry.npmjs.org/prosemirror-view/-/prosemirror-view-1.44.4.tgz",
++      "integrity": "sha512-en23VTenVnc5O2Mes9akMWcwuzVBSP32RLqRVH9n/aHqiVuz1dkQdDBPuE+S20HLVe7C2n66rrCgFBoHzJ7fOg==",
++      "license": "MIT",
++      "dependencies": {
++        "prosemirror-model": "^1.25.12",
++        "prosemirror-state": "^1.0.0",
++        "prosemirror-transform": "^1.13.0"
++      }
++    },
+     "node_modules/punycode": {
+       "version": "2.3.1",
+       "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
+@@ -3258,6 +3919,12 @@
+         "@rolldown/binding-win32-x64-msvc": "1.5.0"
+       }
+     },
++    "node_modules/rope-sequence": {
++      "version": "1.3.4",
++      "resolved": "https://registry.npmjs.org/rope-sequence/-/rope-sequence-1.3.4.tgz",
++      "integrity": "sha512-UT5EDe2cu2E/6O4igUr5PSFs23nvvukicWHx6GnOPlHAiiYbzNuCRQCuiUdHJQcqKalLKlrYJnjY0ySGsXNQXQ==",
++      "license": "MIT"
++    },
+     "node_modules/rou3": {
+       "version": "1.0.0",
+       "resolved": "https://registry.npmjs.org/rou3/-/rou3-1.0.0.tgz",
+@@ -3435,6 +4102,15 @@
+         "punycode": "^2.1.0"
+       }
+     },
++    "node_modules/use-sync-external-store": {
++      "version": "1.7.0",
++      "resolved": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz",
++      "integrity": "sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==",
++      "license": "MIT",
++      "peerDependencies": {
++        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
++      }
++    },
+     "node_modules/vite": {
+       "version": "8.4.4",
+       "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.4.tgz",
+@@ -3513,6 +4189,12 @@
+         }
+       }
+     },
++    "node_modules/w3c-keyname": {
++      "version": "2.2.8",
++      "resolved": "https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz",
++      "integrity": "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==",
++      "license": "MIT"
++    },
+     "node_modules/which": {
+       "version": "2.0.2",
+       "resolved": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
+diff --git a/frontend/editor-ui/package.json b/frontend/editor-ui/package.json
+index 1374170..f0761d5 100644
+--- a/frontend/editor-ui/package.json
++++ b/frontend/editor-ui/package.json
+@@ -10,7 +10,12 @@
+     "preview": "vite preview"
+   },
+   "dependencies": {
++    "@fontsource-variable/inter": "^5.3.2",
+     "@tailwindcss/vite": "^4.3.5",
++    "@tiptap/extension-highlight": "^3.35.3",
++    "@tiptap/extension-text-align": "^3.35.3",
++    "@tiptap/react": "^3.35.3",
++    "@tiptap/starter-kit": "^3.35.3",
+     "lucide-react": "^1.92.0",
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+diff --git a/frontend/editor-ui/public/kyoto.svg b/frontend/editor-ui/public/kyoto.svg
+new file mode 100644
+index 0000000..ea3f7c3
+--- /dev/null
++++ b/frontend/editor-ui/public/kyoto.svg
+@@ -0,0 +1,268 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
++<defs>
++<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a7d8cf"/><stop offset=".72" stop-color="#ffedce"/></linearGradient>
++<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#f6e6c9"/><stop offset="1" stop-color="#78bcb4"/></linearGradient>
++<filter id="noise"><feTurbulence baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
++<path id="pine" d="M0 0l-5 15 3-1-7 11 5-2-9 12 7-2-9 10 13-2v9h4v-9l13 2-10-11 8 3-10-13 6 3-7-12 4 2z"/>
++<g id="roof"><path d="M-19 0h38v12h-38zM-40 0Q-21 0 0-15 21 0 40 0L30 5h-60z"/><path stroke="#ffd5a1" stroke-width="3" stroke-dasharray="3 4" d="M-15 8h31"/></g>
++</defs>
++<path fill="url(#sky)" d="M0 0h1200v200H0z"/>
++<circle fill="#ff8360" cx="730" cy="73" r="47"/>
++<path fill="#fff4da" opacity=".7" d="M80 33l170-3 55 3 88 2H80M534 60l182-3 38 3H534M739 72l119-5 85 4z"/>
++<path fill="#92beb5" d="M0 62L125 15 310 95 443 48 471 51 503 41 590 76 626 72 730 120 918 62 1200 0v160H0"/>
++<path fill="#6ca8a1" d="M0 0L212 59 285 82 349 79 464 117 567 93 645 113 733 127 868 80 922 83 1064 20 1200 52V155H0"/>
++<path fill="#438883" d="M0 49L205 90 257 88 376 123 470 120 583 146 681 142 839 112 992 95 1200 22V158H0"/>
++<path fill="url(#lake)" d="M0 146h1200v54H0z"/>
++<path stroke="#fff1cf" stroke-width="2" d="M500 152h112m40 0h137m-93 7h88m-142 7h112m-62 9h85m-260 8h98m65 3h64"/>
++<g fill="#215e5d"><path d="M0 64Q104 58 220 109L311 116 448 151 552 163 0 182M1200 40L1050 85 985 90 882 133 776 154 1200 169"/>
++<g transform="translate(888 82)"><path d="M-3 0L0-43 3 0"/><use href="#roof" transform="scale(.7)"/><use href="#roof" transform="translate(0 13) scale(.85)"/><use href="#roof" y="28"/><path d="M-22 39h44v20h-44z"/></g>
++<use href="#pine" transform="translate(0 61) scale(0.36)"/>
++<use href="#pine" transform="translate(5 37) scale(0.97)"/>
++<use href="#pine" transform="translate(10 41) scale(0.90)"/>
++<use href="#pine" transform="translate(15 59) scale(0.47)"/>
++<use href="#pine" transform="translate(20 51) scale(0.67)"/>
++<use href="#pine" transform="translate(25 54) scale(0.63)"/>
++<use href="#pine" transform="translate(30 48) scale(0.80)"/>
++<use href="#pine" transform="translate(35 44) scale(0.92)"/>
++<use href="#pine" transform="translate(40 68) scale(0.33)"/>
++<use href="#pine" transform="translate(45 71) scale(0.27)"/>
++<use href="#pine" transform="translate(50 45) scale(0.96)"/>
++<use href="#pine" transform="translate(55 59) scale(0.62)"/>
++<use href="#pine" transform="translate(60 49) scale(0.90)"/>
++<use href="#pine" transform="translate(65 75) scale(0.25)"/>
++<use href="#pine" transform="translate(70 61) scale(0.63)"/>
++<use href="#pine" transform="translate(75 53) scale(0.86)"/>
++<use href="#pine" transform="translate(80 70) scale(0.44)"/>
++<use href="#pine" transform="translate(85 47) scale(1.05)"/>
++<use href="#pine" transform="translate(90 49) scale(1.02)"/>
++<use href="#pine" transform="translate(95 79) scale(0.28)"/>
++<use href="#pine" transform="translate(100 80) scale(0.27)"/>
++<use href="#pine" transform="translate(105 63) scale(0.71)"/>
++<use href="#pine" transform="translate(110 51) scale(1.05)"/>
++<use href="#pine" transform="translate(115 71) scale(0.57)"/>
++<use href="#pine" transform="translate(120 77) scale(0.43)"/>
++<use href="#pine" transform="translate(125 71) scale(0.61)"/>
++<use href="#pine" transform="translate(130 85) scale(0.27)"/>
++<use href="#pine" transform="translate(135 79) scale(0.44)"/>
++<use href="#pine" transform="translate(140 73) scale(0.62)"/>
++<use href="#pine" transform="translate(145 71) scale(0.67)"/>
++<use href="#pine" transform="translate(150 81) scale(0.45)"/>
++<use href="#pine" transform="translate(155 82) scale(0.45)"/>
++<use href="#pine" transform="translate(160 83) scale(0.44)"/>
++<use href="#pine" transform="translate(165 76) scale(0.64)"/>
++<use href="#pine" transform="translate(170 82) scale(0.50)"/>
++<use href="#pine" transform="translate(175 92) scale(0.27)"/>
++<use href="#pine" transform="translate(180 65) scale(0.96)"/>
++<use href="#pine" transform="translate(185 76) scale(0.72)"/>
++<use href="#pine" transform="translate(190 74) scale(0.80)"/>
++<use href="#pine" transform="translate(195 90) scale(0.41)"/>
++<use href="#pine" transform="translate(200 63) scale(1.09)"/>
++<use href="#pine" transform="translate(205 69) scale(0.98)"/>
++<use href="#pine" transform="translate(210 95) scale(0.35)"/>
++<use href="#pine" transform="translate(215 88) scale(0.53)"/>
++<use href="#pine" transform="translate(220 76) scale(0.86)"/>
++<use href="#pine" transform="translate(225 77) scale(0.85)"/>
++<use href="#pine" transform="translate(230 70) scale(1.05)"/>
++<use href="#pine" transform="translate(235 88) scale(0.61)"/>
++<use href="#pine" transform="translate(240 75) scale(0.96)"/>
++<use href="#pine" transform="translate(245 82) scale(0.82)"/>
++<use href="#pine" transform="translate(250 95) scale(0.51)"/>
++<use href="#pine" transform="translate(255 86) scale(0.75)"/>
++<use href="#pine" transform="translate(260 77) scale(1.00)"/>
++<use href="#pine" transform="translate(265 79) scale(0.97)"/>
++<use href="#pine" transform="translate(270 91) scale(0.68)"/>
++<use href="#pine" transform="translate(275 89) scale(0.75)"/>
++<use href="#pine" transform="translate(280 109) scale(0.28)"/>
++<use href="#pine" transform="translate(285 102) scale(0.46)"/>
++<use href="#pine" transform="translate(290 84) scale(0.93)"/>
++<use href="#pine" transform="translate(295 98) scale(0.60)"/>
++<use href="#pine" transform="translate(300 107) scale(0.40)"/>
++<use href="#pine" transform="translate(305 95) scale(0.72)"/>
++<use href="#pine" transform="translate(310 91) scale(0.85)"/>
++<use href="#pine" transform="translate(315 93) scale(0.82)"/>
++<use href="#pine" transform="translate(320 104) scale(0.57)"/>
++<use href="#pine" transform="translate(325 102) scale(0.62)"/>
++<use href="#pine" transform="translate(330 101) scale(0.68)"/>
++<use href="#pine" transform="translate(335 92) scale(0.91)"/>
++<use href="#pine" transform="translate(340 102) scale(0.69)"/>
++<use href="#pine" transform="translate(345 107) scale(0.58)"/>
++<use href="#pine" transform="translate(350 104) scale(0.67)"/>
++<use href="#pine" transform="translate(355 121) scale(0.28)"/>
++<use href="#pine" transform="translate(360 121) scale(0.29)"/>
++<use href="#pine" transform="translate(365 100) scale(0.85)"/>
++<use href="#pine" transform="translate(370 91) scale(1.09)"/>
++<use href="#pine" transform="translate(375 105) scale(0.75)"/>
++<use href="#pine" transform="translate(380 113) scale(0.58)"/>
++<use href="#pine" transform="translate(385 121) scale(0.39)"/>
++<use href="#pine" transform="translate(390 110) scale(0.68)"/>
++<use href="#pine" transform="translate(395 95) scale(1.08)"/>
++<use href="#pine" transform="translate(400 103) scale(0.90)"/>
++<use href="#pine" transform="translate(405 112) scale(0.71)"/>
++<use href="#pine" transform="translate(410 101) scale(0.98)"/>
++<use href="#pine" transform="translate(415 124) scale(0.45)"/>
++<use href="#pine" transform="translate(420 115) scale(0.69)"/>
++<use href="#pine" transform="translate(425 101) scale(1.06)"/>
++<use href="#pine" transform="translate(430 114) scale(0.74)"/>
++<use href="#pine" transform="translate(435 119) scale(0.64)"/>
++<use href="#pine" transform="translate(440 126) scale(0.48)"/>
++<use href="#pine" transform="translate(445 118) scale(0.72)"/>
++<use href="#pine" transform="translate(450 105) scale(1.06)"/>
++<use href="#pine" transform="translate(455 138) scale(0.25)"/>
++<use href="#pine" transform="translate(460 112) scale(0.92)"/>
++<use href="#pine" transform="translate(465 199) scale(0.95)"/>
++<use href="#pine" transform="translate(815 106) scale(1.00)"/>
++<use href="#pine" transform="translate(820 110) scale(0.88)"/>
++<use href="#pine" transform="translate(825 106) scale(0.94)"/>
++<use href="#pine" transform="translate(830 115) scale(0.69)"/>
++<use href="#pine" transform="translate(835 112) scale(0.73)"/>
++<use href="#pine" transform="translate(840 115) scale(0.61)"/>
++<use href="#pine" transform="translate(845 127) scale(0.30)"/>
++<use href="#pine" transform="translate(850 98) scale(0.99)"/>
++<use href="#pine" transform="translate(925 88) scale(0.73)"/>
++<use href="#pine" transform="translate(930 100) scale(0.42)"/>
++<use href="#pine" transform="translate(935 88) scale(0.68)"/>
++<use href="#pine" transform="translate(940 87) scale(0.66)"/>
++<use href="#pine" transform="translate(945 90) scale(0.55)"/>
++<use href="#pine" transform="translate(950 89) scale(0.54)"/>
++<use href="#pine" transform="translate(955 82) scale(0.71)"/>
++<use href="#pine" transform="translate(960 77) scale(0.78)"/>
++<use href="#pine" transform="translate(965 76) scale(0.77)"/>
++<use href="#pine" transform="translate(970 80) scale(0.64)"/>
++<use href="#pine" transform="translate(975 94) scale(0.27)"/>
++<use href="#pine" transform="translate(980 86) scale(0.45)"/>
++<use href="#pine" transform="translate(985 86) scale(0.40)"/>
++<use href="#pine" transform="translate(990 71) scale(0.75)"/>
++<use href="#pine" transform="translate(995 60) scale(0.98)"/>
++<use href="#pine" transform="translate(1000 61) scale(0.93)"/>
++<use href="#pine" transform="translate(1005 60) scale(0.93)"/>
++<use href="#pine" transform="translate(1010 58) scale(0.94)"/>
++<use href="#pine" transform="translate(1015 76) scale(0.47)"/>
++<use href="#pine" transform="translate(1020 54) scale(0.97)"/>
++<use href="#pine" transform="translate(1025 59) scale(0.82)"/>
++<use href="#pine" transform="translate(1030 78) scale(0.32)"/>
++<use href="#pine" transform="translate(1035 78) scale(0.26)"/>
++<use href="#pine" transform="translate(1040 77) scale(0.26)"/>
++<use href="#pine" transform="translate(1045 51) scale(0.89)"/>
++<use href="#pine" transform="translate(1050 67) scale(0.46)"/>
++<use href="#pine" transform="translate(1055 70) scale(0.34)"/>
++<use href="#pine" transform="translate(1060 51) scale(0.78)"/>
++<use href="#pine" transform="translate(1065 60) scale(0.54)"/>
++<use href="#pine" transform="translate(1070 68) scale(0.31)"/>
++<use href="#pine" transform="translate(1075 63) scale(0.39)"/>
++<use href="#pine" transform="translate(1080 49) scale(0.70)"/>
++<use href="#pine" transform="translate(1085 60) scale(0.39)"/>
++<use href="#pine" transform="translate(1090 55) scale(0.48)"/>
++<use href="#pine" transform="translate(1095 39) scale(0.85)"/>
++<use href="#pine" transform="translate(1100 47) scale(0.64)"/>
++<use href="#pine" transform="translate(1105 50) scale(0.52)"/>
++<use href="#pine" transform="translate(1110 43) scale(0.65)"/>
++<use href="#pine" transform="translate(1115 57) scale(0.27)"/>
++<use href="#pine" transform="translate(1120 44) scale(0.58)"/>
++<use href="#pine" transform="translate(1125 41) scale(0.61)"/>
++<use href="#pine" transform="translate(1130 48) scale(0.41)"/>
++<use href="#pine" transform="translate(1135 49) scale(0.34)"/>
++<use href="#pine" transform="translate(1140 21) scale(1.01)"/>
++<use href="#pine" transform="translate(1145 33) scale(0.68)"/>
++<use href="#pine" transform="translate(1150 42) scale(0.43)"/>
++<use href="#pine" transform="translate(1155 27) scale(0.76)"/>
++<use href="#pine" transform="translate(1160 19) scale(0.94)"/>
++<use href="#pine" transform="translate(1165 45) scale(0.27)"/>
++<use href="#pine" transform="translate(1170 43) scale(0.27)"/>
++<use href="#pine" transform="translate(1175 38) scale(0.37)"/>
++<use href="#pine" transform="translate(1180 17) scale(0.86)"/>
++<use href="#pine" transform="translate(1185 35) scale(0.39)"/>
++<use href="#pine" transform="translate(1190 15) scale(0.85)"/>
++<use href="#pine" transform="translate(1195 14) scale(0.83)"/>
++</g><g fill="#103e41"><path d="M0 90L397 200H0M1200 64L816 200H1200"/>
++<use href="#pine" transform="translate(0 30) scale(1.86)"/>
++<use href="#pine" transform="translate(1200 30) scale(1.86)"/>
++<use href="#pine" transform="translate(8 65) scale(1.03)"/>
++<use href="#pine" transform="translate(1192 65) scale(1.03)"/>
++<use href="#pine" transform="translate(16 -3) scale(2.82)"/>
++<use href="#pine" transform="translate(1184 -3) scale(2.82)"/>
++<use href="#pine" transform="translate(24 17) scale(2.34)"/>
++<use href="#pine" transform="translate(1176 17) scale(2.34)"/>
++<use href="#pine" transform="translate(32 47) scale(1.64)"/>
++<use href="#pine" transform="translate(1168 47) scale(1.64)"/>
++<use href="#pine" transform="translate(40 77) scale(0.95)"/>
++<use href="#pine" transform="translate(1160 77) scale(0.95)"/>
++<use href="#pine" transform="translate(48 43) scale(1.86)"/>
++<use href="#pine" transform="translate(1152 43) scale(1.86)"/>
++<use href="#pine" transform="translate(56 69) scale(1.27)"/>
++<use href="#pine" transform="translate(1144 69) scale(1.27)"/>
++<use href="#pine" transform="translate(64 57) scale(1.62)"/>
++<use href="#pine" transform="translate(1136 57) scale(1.62)"/>
++<use href="#pine" transform="translate(72 81) scale(1.06)"/>
++<use href="#pine" transform="translate(1128 81) scale(1.06)"/>
++<use href="#pine" transform="translate(80 60) scale(1.65)"/>
++<use href="#pine" transform="translate(1120 60) scale(1.65)"/>
++<use href="#pine" transform="translate(88 108) scale(0.50)"/>
++<use href="#pine" transform="translate(1112 108) scale(0.50)"/>
++<use href="#pine" transform="translate(96 93) scale(0.94)"/>
++<use href="#pine" transform="translate(1104 93) scale(0.94)"/>
++<use href="#pine" transform="translate(104 47) scale(2.14)"/>
++<use href="#pine" transform="translate(1096 47) scale(2.14)"/>
++<use href="#pine" transform="translate(112 58) scale(1.92)"/>
++<use href="#pine" transform="translate(1088 58) scale(1.92)"/>
++<use href="#pine" transform="translate(120 102) scale(0.88)"/>
++<use href="#pine" transform="translate(1080 102) scale(0.88)"/>
++<use href="#pine" transform="translate(128 68) scale(1.78)"/>
++<use href="#pine" transform="translate(1072 68) scale(1.78)"/>
++<use href="#pine" transform="translate(136 108) scale(0.83)"/>
++<use href="#pine" transform="translate(1064 108) scale(0.83)"/>
++<use href="#pine" transform="translate(144 72) scale(1.80)"/>
++<use href="#pine" transform="translate(1056 72) scale(1.80)"/>
++<use href="#pine" transform="translate(152 88) scale(1.44)"/>
++<use href="#pine" transform="translate(1048 88) scale(1.44)"/>
++<use href="#pine" transform="translate(160 111) scale(0.91)"/>
++<use href="#pine" transform="translate(1040 111) scale(0.91)"/>
++<use href="#pine" transform="translate(168 124) scale(0.64)"/>
++<use href="#pine" transform="translate(1032 124) scale(0.64)"/>
++<use href="#pine" transform="translate(176 141) scale(0.29)"/>
++<use href="#pine" transform="translate(1024 141) scale(0.29)"/>
++<use href="#pine" transform="translate(184 97) scale(1.42)"/>
++<use href="#pine" transform="translate(1016 97) scale(1.42)"/>
++<use href="#pine" transform="translate(192 144) scale(0.30)"/>
++<use href="#pine" transform="translate(1008 144) scale(0.30)"/>
++<use href="#pine" transform="translate(200 109) scale(1.24)"/>
++<use href="#pine" transform="translate(1000 109) scale(1.24)"/>
++<use href="#pine" transform="translate(208 106) scale(1.36)"/>
++<use href="#pine" transform="translate(992 106) scale(1.36)"/>
++<use href="#pine" transform="translate(216 128) scale(0.86)"/>
++<use href="#pine" transform="translate(984 128) scale(0.86)"/>
++<use href="#pine" transform="translate(224 149) scale(0.40)"/>
++<use href="#pine" transform="translate(976 149) scale(0.40)"/>
++<use href="#pine" transform="translate(232 124) scale(1.08)"/>
++<use href="#pine" transform="translate(968 124) scale(1.08)"/>
++<use href="#pine" transform="translate(240 124) scale(1.13)"/>
++<use href="#pine" transform="translate(960 124) scale(1.13)"/>
++<use href="#pine" transform="translate(248 139) scale(0.82)"/>
++<use href="#pine" transform="translate(952 139) scale(0.82)"/>
++<use href="#pine" transform="translate(256 149) scale(0.61)"/>
++<use href="#pine" transform="translate(944 149) scale(0.61)"/>
++<use href="#pine" transform="translate(264 157) scale(0.47)"/>
++<use href="#pine" transform="translate(936 157) scale(0.47)"/>
++<use href="#pine" transform="translate(272 161) scale(0.41)"/>
++<use href="#pine" transform="translate(928 161) scale(0.41)"/>
++<use href="#pine" transform="translate(280 169) scale(0.29)"/>
++<use href="#pine" transform="translate(920 169) scale(0.29)"/>
++<use href="#pine" transform="translate(288 159) scale(0.57)"/>
++<use href="#pine" transform="translate(912 159) scale(0.57)"/>
++<use href="#pine" transform="translate(296 169) scale(0.38)"/>
++<use href="#pine" transform="translate(904 169) scale(0.38)"/>
++<use href="#pine" transform="translate(304 178) scale(0.22)"/>
++<use href="#pine" transform="translate(896 178) scale(0.22)"/>
++<use href="#pine" transform="translate(312 183) scale(0.15)"/>
++<use href="#pine" transform="translate(888 183) scale(0.15)"/>
++<use href="#pine" transform="translate(320 175) scale(0.39)"/>
++<use href="#pine" transform="translate(880 175) scale(0.39)"/>
++<use href="#pine" transform="translate(328 185) scale(0.20)"/>
++<use href="#pine" transform="translate(872 185) scale(0.20)"/>
++<use href="#pine" transform="translate(336 186) scale(0.24)"/>
++<use href="#pine" transform="translate(864 186) scale(0.24)"/>
++<use href="#pine" transform="translate(344 191) scale(0.15)"/>
++<use href="#pine" transform="translate(856 191) scale(0.15)"/>
++</g>
++<path fill="none" stroke="#215453" stroke-width="2" d="M558 41q9-2 13 5 2-7 12-9m-64 15q7 0 10 5 2-6 8-7m58-25q6 0 9 4 2-5 9-6"/>
++<path filter="url(#noise)" opacity=".13" d="M0 0h1200v200H0z"/>
++</svg>
+diff --git a/frontend/editor-ui/src/components/Background.jsx b/frontend/editor-ui/src/components/Background.jsx
+index 8d68eb9..98e9d89 100644
+--- a/frontend/editor-ui/src/components/Background.jsx
++++ b/frontend/editor-ui/src/components/Background.jsx
+@@ -29,13 +29,6 @@ export function Background({ src, kind, dim = 0.55, blur = 0 }) {
+         />
+       )}
+ 
+-      {/* الـ aurora بس لما مفيش خلفية، عشان متغطيش على الفيديو */}
+-      {!src && (
+-        <>
+-          <div className="absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-accent/20 blur-3xl animate-float motion-reduce:animate-none" />
+-          <div className="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-accent/10 blur-3xl animate-float-slow motion-reduce:animate-none" />
+-        </>
+-      )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/components/BackgroundPicker.jsx b/frontend/editor-ui/src/components/BackgroundPicker.jsx
+index 4911296..7493241 100644
+--- a/frontend/editor-ui/src/components/BackgroundPicker.jsx
++++ b/frontend/editor-ui/src/components/BackgroundPicker.jsx
+@@ -14,20 +14,39 @@ export function BackgroundPicker({ api }) {
+       </Button>
+ 
+       {open && (
+-        <div className="absolute right-0 mt-2 w-64 z-30 rounded-lg border border-border bg-surface/90 backdrop-blur-md p-3 shadow-2xl animate-rise space-y-3">
++        <div className="mt-2 w-full z-30 rounded-lg border border-border bg-surface/90 backdrop-blur-md p-3 shadow-2xl animate-rise space-y-3">
+           <input
+             ref={fileRef}
+             type="file"
+             accept="image/*,video/mp4,video/webm"
+             hidden
+-            onChange={(e) => setFile(e.target.files?.[0])}
++            onChange={(e) => {
++              setFile(e.target.files?.[0]);
++              e.target.value = "";
++            }}
+           />
++          <label>
++            Dim background
++            <input
++              className="w-full"
++              type="range"
++              min="0"
++              max="1"
++              step=".05"
++              value={bg.dim}
++              onChange={(e) => setDim(+e.target.value)}
++            />
++          </label>
+           <div className="flex gap-2">
+-            <Button onClick={() => fileRef.current?.click()} className="flex-1 justify-center">
++            <Button
++              onClick={() => fileRef.current?.click()}
++              className="flex-1 justify-center"
++            >
+               <Upload className="w-4 h-4" /> Upload
+             </Button>
+             {bg.src && (
+               <Button variant="danger" onClick={clear}>
++                <span className="sr-only">Remove background</span>
+                 <Trash2 className="w-4 h-4" />
+               </Button>
+             )}
+@@ -36,7 +55,10 @@ export function BackgroundPicker({ api }) {
+           <label className="block text-xs text-muted">
+             Editor blur ({bg.panelBlur}px)
+             <input
+-              type="range" min="0" max="40" step="1"
++              type="range"
++              min="0"
++              max="40"
++              step="1"
+               value={bg.panelBlur}
+               onChange={(e) => setPanelBlur(+e.target.value)}
+               className="w-full accent-[var(--accent)]"
+@@ -46,7 +68,10 @@ export function BackgroundPicker({ api }) {
+           <label className="block text-xs text-muted">
+             Blur ({bg.blur}px)
+             <input
+-              type="range" min="0" max="20" step="1"
++              type="range"
++              min="0"
++              max="20"
++              step="1"
+               value={bg.blur}
+               onChange={(e) => setBlur(+e.target.value)}
+               className="w-full accent-[var(--accent)]"
+@@ -56,4 +81,4 @@ export function BackgroundPicker({ api }) {
+       )}
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/components/Button.jsx b/frontend/editor-ui/src/components/Button.jsx
+index 52fd14f..3714049 100644
+--- a/frontend/editor-ui/src/components/Button.jsx
++++ b/frontend/editor-ui/src/components/Button.jsx
+@@ -7,13 +7,6 @@ export function Button({
+   iconClassName = "",
+   className = "",
+ }) {
+-  const handleMouseMove = (e) => {
+-    const rect = e.currentTarget.getBoundingClientRect();
+-    const x = e.clientX - rect.left;
+-    const y = e.clientY - rect.top;
+-    e.currentTarget.style.setProperty("--x", `${x}px`);
+-    e.currentTarget.style.setProperty("--y", `${y}px`);
+-  };
+ 
+   const baseStyles =
+     "group relative overflow-hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm border transition-all duration-200 cursor-pointer active:scale-95";
+diff --git a/frontend/editor-ui/src/hooks/useBackground.js b/frontend/editor-ui/src/hooks/useBackground.js
+index aef6d0c..4e910c7 100644
+--- a/frontend/editor-ui/src/hooks/useBackground.js
++++ b/frontend/editor-ui/src/hooks/useBackground.js
+@@ -27,7 +27,7 @@ export function useBackground() {
+         url = URL.createObjectURL(file);
+         setMedia({ src: url, kind: kindOf(file) });
+       })
+-      .catch(() => { });
++      .catch(() => {});
+     return () => {
+       cancelled = true;
+       if (url) URL.revokeObjectURL(url);
+@@ -35,23 +35,28 @@ export function useBackground() {
+   }, []);
+ 
+   useEffect(() => {
++    try {
++      localStorage.setItem(KEY, JSON.stringify(settings));
++    } catch {
++      /* session only */
++    }
+     document.documentElement.style.setProperty(
+       "--panel-blur",
+-      `${settings.panelBlur}px`
++      `${settings.panelBlur}px`,
+     );
+-  }, [settings.panelBlur]);
++  }, [settings]);
+ 
+   const setFile = async (file) => {
+     if (!file) return;
+-    await saveMedia(file).catch(() => { });
++    await saveMedia(file).catch(() => {});
+     if (media.src) URL.revokeObjectURL(media.src);
+     setMedia({ src: URL.createObjectURL(file), kind: kindOf(file) });
+   };
+ 
+-  const clear = () => {
++  const clear = async () => {
++    await clearMedia().catch(() => {});
+     if (media.src) URL.revokeObjectURL(media.src);
+     setMedia({ src: "", kind: "" });
+-    clearMedia().catch(() => { });
+   };
+ 
+   return {
+@@ -62,4 +67,4 @@ export function useBackground() {
+     setBlur: (blur) => setSettings((s) => ({ ...s, blur })),
+     setPanelBlur: (panelBlur) => setSettings((s) => ({ ...s, panelBlur })),
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/index.css b/frontend/editor-ui/src/index.css
+index d59ce58..12ac0a7 100644
+--- a/frontend/editor-ui/src/index.css
++++ b/frontend/editor-ui/src/index.css
+@@ -106,4 +106,381 @@
+ .glass {
+   backdrop-filter: blur(var(--panel-blur, 12px));
+   -webkit-backdrop-filter: blur(var(--panel-blur, 12px));
+-} 
+\ No newline at end of file
++}
++[data-theme="light"] {
++  --bg: #f3f6f5;
++  --fg: #1b3030;
++  --accent: #087e71;
++  --border: #dce5e3;
++  --muted: #637675;
++}
++body {
++  font:
++    14px "Inter Variable",
++    sans-serif;
++}
++button,
++select {
++  cursor: pointer;
++}
++button:disabled {
++  opacity: 0.36;
++  cursor: default;
++}
++button,
++header,
++footer,
++.brand,
++.status,
++.tools,
++.time,
++.zoom,
++#find:popover-open {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++}
++button {
++  justify-content: center;
++  min-width: 34px;
++  height: 34px;
++  border-radius: 7px;
++  transition: background 0.15s;
++}
++button:enabled:hover,
++button[aria-pressed="true"] {
++  background: color-mix(in srgb, var(--accent) 12%, transparent);
++  color: var(--accent);
++}
++svg {
++  width: 18px;
++  height: 18px;
++  stroke-width: 1.8;
++}
++header,
++footer,
++.tools,
++article,
++[popover] {
++  background: var(--surface);
++  border: 1px solid var(--border);
++}
++header,
++footer {
++  position: fixed;
++  left: 0;
++  width: 100%;
++  padding: 0 3%;
++  z-index: 5;
++}
++header {
++  top: 0;
++  height: 70px;
++  border-width: 0 0 1px;
++}
++.brand {
++  font-weight: 730;
++  font-size: 23px;
++  letter-spacing: -1px;
++}
++.brand b {
++  background: #097d70;
++  color: white;
++  border-radius: 11px;
++  padding: 8px;
++}
++.brand svg {
++  width: 23px;
++  height: 23px;
++}
++i {
++  height: 22px;
++  width: 1px;
++  background: var(--border);
++  margin: 0 6px;
++  flex: none;
++}
++header i {
++  margin: 0 13px;
++  height: 26px;
++}
++.name {
++  field-sizing: content;
++  max-width: 30vw;
++  min-width: 55px;
++  font-weight: 550;
++  font-size: 15px;
++}
++.status {
++  margin-right: auto;
++  font-size: 12px;
++  color: var(--muted);
++  margin-left: 10px;
++  gap: 5px;
++}
++.status svg {
++  color: var(--accent);
++}
++.save {
++  background: #097d70;
++  color: white;
++  padding: 0 17px;
++  height: 38px;
++  font-size: 13px;
++  font-weight: 600;
++  margin-left: 9px;
++  border-radius: 9px;
++}
++.save:enabled:hover {
++  background: #066457;
++  color: white;
++}
++[popover] {
++  inset: 62px 3% auto auto;
++  width: min(320px, 94vw);
++  border-radius: 12px;
++  padding: 15px;
++  color: var(--fg);
++  box-shadow: 0 12px 40px #102f3020;
++  max-height: 80dvh;
++}
++#settings:popover-open {
++  display: grid;
++  gap: 12px;
++}
++#settings button {
++  justify-content: flex-start;
++}
++#settings select,
++#find input {
++  background: var(--bg);
++  padding: 7px;
++  border-radius: 6px;
++  min-width: 0;
++}
++main {
++  width: min(960px, 96%);
++  margin: auto;
++  padding: 94px 0 85px;
++}
++.tools,
++article {
++  box-shadow:
++    0 3px 10px #15373207,
++    0 1px 2px #15373206;
++  border-radius: 14px;
++  background: color-mix(in srgb, var(--surface) 95%, transparent);
++}
++.tools {
++  position: sticky;
++  top: 83px;
++  z-index: 3;
++  padding: 10px;
++  gap: 3px;
++  justify-content: center;
++  flex-wrap: wrap;
++  margin-bottom: 20px;
++}
++.tools select {
++  font-size: 13px;
++  font-weight: 500;
++  padding: 5px;
++}
++option {
++  background: var(--surface);
++  color: var(--fg);
++}
++article {
++  overflow: hidden;
++  width: min(880px, 100%);
++  margin: auto;
++}
++article img {
++  width: 100%;
++  height: clamp(110px, 15vw, 160px);
++  object-fit: cover;
++  object-position: 65%;
++}
++.tiptap {
++  padding: 38px 9% 80px;
++  min-height: 58vh;
++  font-size: calc(17px * var(--zoom));
++  line-height: 1.8;
++  outline: none;
++  overflow-wrap: anywhere;
++}
++.tiptap p {
++  margin: 0 0 1em;
++}
++.tiptap h1,
++.tiptap h2,
++.tiptap h3,
++.tiptap h4,
++.tiptap h5,
++.tiptap h6 {
++  font-family: Georgia, "Times New Roman", serif;
++  font-weight: bold;
++  line-height: 1.2;
++  letter-spacing: -0.025em;
++  margin: 1em 0 0.5em;
++  font-size: 1.2em;
++}
++.tiptap h1 {
++  font-size: 2.65em;
++}
++.tiptap h2 {
++  font-size: 1.65em;
++}
++.tiptap h3 {
++  font-size: 1.4em;
++}
++.tiptap > :first-child {
++  margin-top: 0;
++}
++.tiptap mark {
++  background: #ffe4a1;
++  border-radius: 4px;
++  color: #243832;
++  padding: 1px 2px;
++}
++.tiptap ul,
++.tiptap ol {
++  list-style: disc;
++  padding-inline-start: 1.4em;
++}
++.tiptap ol {
++  list-style: decimal;
++}
++.tiptap li::marker,
++.tiptap a {
++  color: var(--accent);
++}
++.tiptap a {
++  text-decoration: underline;
++}
++.tiptap li p {
++  margin: 0 0 0.25em;
++}
++.tiptap blockquote {
++  border-inline-start: 3px solid var(--accent);
++  padding-inline-start: 1em;
++  font-style: italic;
++  margin: 1.6em 0;
++}
++.tiptap pre {
++  white-space: pre-wrap;
++  background: var(--bg);
++  padding: 1em;
++}
++.tiptap p:only-child:has(> br:only-child):before {
++  content: "Start writing…";
++  pointer-events: none;
++  color: var(--muted);
++  float: left;
++  height: 0;
++}
++footer {
++  bottom: 0;
++  height: 44px;
++  color: var(--muted);
++  font-size: 12px;
++  gap: 14px;
++  border-width: 1px 0 0;
++}
++footer svg {
++  width: 15px;
++}
++.zoom {
++  margin-left: auto;
++  gap: 1px;
++}
++.focused header,
++.focused footer {
++  display: none;
++}
++.focused main {
++  padding-top: 15px;
++}
++.focused .tools {
++  top: 8px;
++}
++@media (max-width: 980px) {
++  .tools {
++    justify-content: start;
++    flex-wrap: nowrap;
++    overflow: auto;
++    scrollbar-width: thin;
++  }
++  .tools > * {
++    flex-shrink: 0;
++  }
++}
++@media (max-width: 700px) {
++  .status,
++  .brand,
++  .time,
++  header i,
++  .save span,
++  .tools i {
++    display: none;
++  }
++  header {
++    height: 56px;
++    gap: 2px;
++  }
++  .name {
++    margin-right: auto;
++    max-width: 42vw;
++  }
++  .save {
++    padding: 0 10px;
++    margin-left: 3px;
++  }
++  main {
++    padding-top: 65px;
++  }
++  .tools {
++    top: 59px;
++    margin-bottom: 10px;
++    padding: 5px;
++    flex-wrap: wrap;
++    justify-content: center;
++    gap: 1px;
++  }
++  .tools button {
++    min-width: 31px;
++  }
++  .tiptap {
++    padding: 25px 6% 50px;
++    font-size: calc(16px * var(--zoom));
++  }
++  .tiptap h1 {
++    font-size: 2em;
++  }
++  footer {
++    gap: 5px;
++    font-size: 11px;
++  }
++}
++@media (max-height: 550px) {
++  .tools {
++    position: relative;
++    top: auto;
++  }
++}
++html {
++  scroll-padding: 165px 0 60px;
++}
++@media (max-width: 700px) {
++  .status[role="status"]:has(svg) {
++    display: none;
++  }
++  .status:not(:has(svg)) {
++    display: block;
++    position: fixed;
++    bottom: 45px;
++    background: var(--surface);
++    color: var(--fg);
++    padding: 4px;
++  }
++}
+diff --git a/frontend/editor-ui/src/layout/Editor.jsx b/frontend/editor-ui/src/layout/Editor.jsx
+index ea92ad1..ea88cab 100644
+--- a/frontend/editor-ui/src/layout/Editor.jsx
++++ b/frontend/editor-ui/src/layout/Editor.jsx
+@@ -1,36 +1,161 @@
+-import { editor } from "../data/massages/en.json";
+-import { trackMouse } from "../hooks/mouseGlow";
++import { EditorContent } from "@tiptap/react";
++import {
++  Undo2,
++  Redo2,
++  Bold,
++  Italic,
++  Underline,
++  Strikethrough,
++  Highlighter,
++  List,
++  ListOrdered,
++  Quote,
++  AlignLeft,
++  AlignCenter,
++  AlignRight,
++  Link2,
++  RemoveFormatting,
++  Maximize2,
++  Minimize2,
++} from "lucide-react";
+ 
+-const editorMessages = editor;
+-
+-export const Editor = () => {
++export function Editor({ editor: e, cover, focus, setFocus }) {
++  const button = (Icon, label, command, active = false, disabled = false) => (
++    <button
++      title={label}
++      aria-label={label}
++      aria-pressed={active}
++      disabled={disabled}
++      onMouseDown={(ev) => ev.preventDefault()}
++      onClick={command}
++    >
++      <Icon />
++    </button>
++  );
++  const run =
++    (method, ...args) =>
++    () =>
++      e
++        .chain()
++        .focus()[method](...args)
++        .run();
++  function link() {
++    const url = prompt(
++      "Link address",
++      e.getAttributes("link").href || "https://",
++    );
++    if (url === null) return;
++    const chain = e.chain().focus().extendMarkRange("link");
++    if (!url.trim()) chain.unsetLink().run();
++    else if (!/^https?:\/\/.+/i.test(url.trim()))
++      alert("Enter an http or https address.");
++    else if (e.state.selection.empty && !e.isActive("link"))
++      chain
++        .insertContent({
++          type: "text",
++          text: url,
++          marks: [{ type: "link", attrs: { href: url } }],
++        })
++        .run();
++    else chain.setLink({ href: url }).run();
++  }
+   return (
+-    <main className="flex-1 w-full flex flex-col px-4 py-6">
+-      <div
+-        onMouseMove={trackMouse}
+-        className="group relative flex-1 w-full max-w-4xl mx-auto flex flex-col rounded-2xl bg-surface/60 glass border border-border overflow-hidden animate-rise transition-shadow duration-300 focus-within:shadow-[0_0_40px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+-      >
+-        {/* إضاءة تتبع الماوس */}
+-        <span
+-          aria-hidden="true"
+-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+-          style={{
+-            background:
+-              "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)",
++    <>
++      <div className="tools glass" role="group" aria-label="Text formatting">
++        {button(Undo2, "Undo", run("undo"), false, !e.can().undo())}
++        {button(Redo2, "Redo", run("redo"), false, !e.can().redo())}
++        <i />
++        <select
++          aria-label="Paragraph style"
++          value={e.getAttributes("heading").level || 0}
++          onChange={(ev) => {
++            const level = Number(ev.target.value);
++            if (level) run("setHeading", { level })();
++            else run("setParagraph")();
+           }}
+-        />
+-
+-        <div className="relative z-10 flex items-center justify-between px-4 py-2 border-b border-border/70 text-xs text-muted">
+-          <span>{editorMessages.FileName}</span>
+-          <span>Markdown / Plain Text</span>
+-        </div>
+-
+-        <textarea
+-          placeholder={editorMessages.Placeholder}
+-          spellCheck={false}
+-          className="relative z-10 flex-1 w-full resize-none bg-transparent text-text placeholder:text-muted/60 p-6 font-mono text-sm leading-7 focus:outline-none"
+-        />
++        >
++          <option value="0">Normal text</option>
++          {[1, 2, 3, 4, 5, 6].map((n) => (
++            <option key={n} value={n}>
++              Heading {n}
++            </option>
++          ))}
++        </select>
++        <i />
++        {button(Bold, "Bold", run("toggleBold"), e.isActive("bold"))}
++        {button(Italic, "Italic", run("toggleItalic"), e.isActive("italic"))}
++        {button(
++          Underline,
++          "Underline",
++          run("toggleUnderline"),
++          e.isActive("underline"),
++        )}
++        {button(
++          Strikethrough,
++          "Strikethrough",
++          run("toggleStrike"),
++          e.isActive("strike"),
++        )}
++        {button(
++          Highlighter,
++          "Highlight",
++          run("toggleHighlight"),
++          e.isActive("highlight"),
++        )}
++        <i />
++        {button(
++          AlignLeft,
++          "Align left",
++          run("setTextAlign", "left"),
++          e.isActive({ textAlign: "left" }),
++        )}
++        {button(
++          AlignCenter,
++          "Center",
++          run("setTextAlign", "center"),
++          e.isActive({ textAlign: "center" }),
++        )}
++        {button(
++          AlignRight,
++          "Align right",
++          run("setTextAlign", "right"),
++          e.isActive({ textAlign: "right" }),
++        )}
++        <i />
++        {button(
++          List,
++          "Bullet list",
++          run("toggleBulletList"),
++          e.isActive("bulletList"),
++        )}
++        {button(
++          ListOrdered,
++          "Numbered list",
++          run("toggleOrderedList"),
++          e.isActive("orderedList"),
++        )}
++        {button(
++          Quote,
++          "Quote",
++          run("toggleBlockquote"),
++          e.isActive("blockquote"),
++        )}
++        <i />
++        {button(Link2, "Edit link", link, e.isActive("link"))}
++        {button(RemoveFormatting, "Clear formatting", () =>
++          e.chain().focus().unsetAllMarks().clearNodes().run(),
++        )}
++        <i />
++        {button(
++          focus ? Minimize2 : Maximize2,
++          focus ? "Exit focus mode" : "Focus mode",
++          () => setFocus(!focus),
++        )}
+       </div>
+-    </main>
++      <article className="glass">
++        {cover && <img src="./kyoto.svg" alt="" />}
++        <EditorContent editor={e} />
++      </article>
++    </>
+   );
+-};
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/layout/Footer.jsx b/frontend/editor-ui/src/layout/Footer.jsx
+index 66d700e..acc1578 100644
+--- a/frontend/editor-ui/src/layout/Footer.jsx
++++ b/frontend/editor-ui/src/layout/Footer.jsx
+@@ -1,20 +1,34 @@
+-export const Footer = () => {
++import { Clock3, Minus, Plus } from "lucide-react";
++export function Footer({ editor, zoom, setZoom }) {
++  const text = editor.getText({ blockSeparator: "\n" });
++  const words = text.match(/\S+/g)?.length || 0;
+   return (
+-    <footer className="w-full flex flex-wrap items-center justify-between gap-4 px-4 py-2 bg-surface border-t border-border text-xs text-muted select-none">
+-      {/* يسار الشريط: عدد الكلمات + السطر والعمود */}
+-      <div className="flex items-center gap-2 font-mono">
+-        <span>66 words</span>
+-        <span aria-hidden="true">·</span>
+-        <span>Ln 1, Col 1</span>
+-      </div>
+-
+-      {/* يمين الشريط: عدد الحروف + الترميز */}
+-      <div className="flex items-center gap-3 font-mono">
+-        <span>439 chars</span>
+-        <span className="px-1.5 py-0.5 rounded bg-bg border border-border/70 text-[11px] text-text/80">
+-          UTF-8
+-        </span>
++    <footer>
++      <span>{words} words</span>·
++      <span>{Array.from(text).length} characters</span>
++      <span className="time">
++        <Clock3 />
++        {Math.ceil(words / 200)} min read
++      </span>
++      <div className="zoom">
++        <button
++          aria-label="Zoom out"
++          disabled={zoom <= 70}
++          onClick={() => setZoom(zoom - 10)}
++        >
++          <Minus />
++        </button>
++        <button title="Reset zoom" onClick={() => setZoom(100)}>
++          {zoom}%
++        </button>
++        <button
++          aria-label="Zoom in"
++          disabled={zoom >= 160}
++          onClick={() => setZoom(zoom + 10)}
++        >
++          <Plus />
++        </button>
+       </div>
+     </footer>
+   );
+-};
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/layout/Header.jsx b/frontend/editor-ui/src/layout/Header.jsx
+index 967ab7a..393c814 100644
+--- a/frontend/editor-ui/src/layout/Header.jsx
++++ b/frontend/editor-ui/src/layout/Header.jsx
+@@ -1,29 +1,156 @@
+-import { DeleteButton } from "../components/DeleteButton";
+-import { SaveButton } from "../components/SaveButton";
+-import { RedoButton } from "../components/RedoButton";
+-import { UndoButton } from "../components/UndoButton";
+-import { SearchBar } from "../components/SearchBar";
+-import { useTheme } from "../hooks/useTheme";
+-import { ThemeToggle } from "../components/ThemeToggle";
++import {
++  Feather,
++  CheckCheck,
++  Download,
++  Search,
++  Settings2,
++  FilePlus2,
++  Image,
++  Trash2,
++  X,
++  ChevronDown,
++  ChevronUp,
++} from "lucide-react";
++import { useState, useRef } from "react";
+ import { BackgroundPicker } from "../components/BackgroundPicker";
++import { useTheme } from "../hooks/useTheme";
+ 
+-  export const Header = ({ bgApi }) => {
+-  const { theme, setTheme, themes } = useTheme("dark");
+-
++export function Header({
++  editor,
++  name,
++  setName,
++  saved,
++  download,
++  cover,
++  setCover,
++  bgApi,
++  reset,
++}) {
++  const { theme, setTheme, themes } = useTheme("light");
++  const [query, change] = useState("");
++  const search = useRef(null);
++  function find(back) {
++    if (!query) return;
++    const hits = [];
++    editor.state.doc.descendants((node, pos) => {
++      if (!node.isTextblock) return;
++      const value = node.textBetween(0, node.content.size, "", "\n");
++      const regex = new RegExp(
++        query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
++        "gi",
++      );
++      for (const m of value.matchAll(regex)) hits.push(pos + 1 + m.index);
++    });
++    const { from, to } = editor.state.selection;
++    const start = back
++      ? hits.reverse().find((n) => n < from)
++      : hits.find((n) => n >= to);
++    const at = start ?? hits[0];
++    if (!at) return alert("No matches found.");
++    editor
++      .chain()
++      .focus()
++      .setTextSelection({ from: at, to: at + query.length })
++      .scrollIntoView()
++      .run();
++  }
+   return (
+-    <header className="sticky top-2 sm:top-3 z-20 mx-2 sm:mx-4 mt-2 sm:mt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-2 sm:px-3 py-2 rounded-xl bg-surface/60 backdrop-blur-xl border border-border shadow-lg shadow-black/10">
+-    <div className="grid grid-cols-4 gap-2 w-full sm:flex sm:w-auto [&>button]:justify-center">
+-      <DeleteButton />
+-      <SaveButton />
+-      <RedoButton />
+-      <UndoButton />
+-    </div>
+-
+-      <div className="flex items-center gap-2 w-full sm:w-auto">
+-        <SearchBar />
++    <header>
++      <div className="brand">
++        <b>
++          <Feather />
++        </b>
++        Quill
++      </div>
++      <i />
++      <input
++        className="name"
++        aria-label="Document name"
++        value={name}
++        placeholder="Untitled"
++        onChange={(ev) => setName(ev.target.value)}
++      />
++      <span className="status" role="status">
++        {saved ? (
++          <>
++            <CheckCheck /> Saved locally
++          </>
++        ) : (
++          "Unsaved"
++        )}
++      </span>
++      <button
++        title="New document"
++        aria-label="New document"
++        onClick={() => reset(true)}
++      >
++        <FilePlus2 />
++      </button>
++      <button title="Find" aria-label="Find" popoverTarget="find">
++        <Search />
++      </button>
++      <button title="Settings" aria-label="Settings" popoverTarget="settings">
++        <Settings2 />
++      </button>
++      <button
++        aria-label="Export TXT"
++        className="save"
++        onClick={download}
++        title="Download plain text (Ctrl+S)"
++      >
++        <Download />
++        <span>Export TXT</span>
++      </button>
++      <div
++        id="find"
++        popover="manual"
++        ref={search}
++        onToggle={(ev) => {
++          if (ev.newState === "open")
++            search.current?.querySelector("input").focus();
++        }}
++      >
++        <input
++          placeholder="Find in document"
++          aria-label="Find in document"
++          value={query}
++          onChange={(ev) => change(ev.target.value)}
++          onKeyDown={(ev) => {
++            if (ev.key === "Enter") find(ev.shiftKey);
++            if (ev.key === "Escape") search.current.hidePopover();
++          }}
++        />
++        <button aria-label="Previous match" onClick={() => find(true)}>
++          <ChevronUp />
++        </button>
++        <button aria-label="Next match" onClick={() => find(false)}>
++          <ChevronDown />
++        </button>
++        <button aria-label="Close search" popoverTarget="find">
++          <X />
++        </button>
++      </div>
++      <div id="settings" popover="auto">
++        <label>
++          Theme{" "}
++          <select value={theme} onChange={(ev) => setTheme(ev.target.value)}>
++            {themes.map((t) => (
++              <option key={t.id} value={t.id}>
++                {t.label}
++              </option>
++            ))}
++          </select>
++        </label>
++        <button onClick={() => setCover(!cover)}>
++          <Image />
++          {cover ? "Hide" : "Show"} cover
++        </button>
+         <BackgroundPicker api={bgApi} />
+-        <ThemeToggle theme={theme} setTheme={setTheme} themes={themes} />
++        <button onClick={() => reset(false)}>
++          <Trash2 />
++          Clear text
++        </button>
+       </div>
+     </header>
+   );
+-};
+\ No newline at end of file
++}
+diff --git a/frontend/editor-ui/src/main.jsx b/frontend/editor-ui/src/main.jsx
+index b9a1a6d..9474060 100644
+--- a/frontend/editor-ui/src/main.jsx
++++ b/frontend/editor-ui/src/main.jsx
+@@ -1,3 +1,4 @@
++import "@fontsource-variable/inter";
+ import { StrictMode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import './index.css'
+diff --git a/frontend/editor-ui/src/pages/TextEditor.jsx b/frontend/editor-ui/src/pages/TextEditor.jsx
+index fe5f2ca..4deb34e 100644
+--- a/frontend/editor-ui/src/pages/TextEditor.jsx
++++ b/frontend/editor-ui/src/pages/TextEditor.jsx
+@@ -1,13 +1,131 @@
+-import {Header} from "../layout/Header";
+-import {Editor} from "../layout/Editor";
+-import {Footer} from "../layout/Footer";
++import { useState, useEffect } from "react";
++import { useEditor } from "@tiptap/react";
++import StarterKit from "@tiptap/starter-kit";
++import Highlight from "@tiptap/extension-highlight";
++import TextAlign from "@tiptap/extension-text-align";
++import { Header } from "../layout/Header";
++import { Editor } from "../layout/Editor";
++import { Footer } from "../layout/Footer";
+ 
+-export const TextEditor = ({ bgApi }) => {
++const key = "quill.draft.v1";
++const sample = {
++  name: "Kyoto Journal",
++  cover: true,
++  content: `<h1>A quiet morning in Kyoto</h1>
++<p>The city was still asleep when I stepped outside. A thin veil of mist hung over the hills, and the first light of day turned the rooftops a soft shade of gold.</p>
++<p>I followed the narrow path along the <strong>Kamo River</strong>, past shuttered tea houses and a lone fisherman casting his line. For once, I had <mark>nowhere to be</mark> and no reason to hurry.</p>
++<h2>Things I want to remember</h2>
++<ul><li>The sound of bicycle bells drifting across the water</li><li>Warm matcha in a small ceramic cup</li><li>The scent of cedar after last night’s rain</li></ul>
++<blockquote>The best part of the day was the hour I hadn’t planned.</blockquote>`,
++};
++function initial() {
++  try {
++    return JSON.parse(localStorage.getItem(key)) || sample;
++  } catch {
++    return sample;
++  }
++}
++export function TextEditor({ bgApi }) {
++  const [draft] = useState(initial);
++  const [name, setName] = useState(draft.name);
++  const [cover, setCover] = useState(draft.cover);
++  const [saved, setSaved] = useState(true);
++  const [focus, setFocus] = useState(false);
++  const [zoom, setZoom] = useState(100);
++  const editor = useEditor({
++    extensions: [
++      StarterKit.configure({ link: { openOnClick: false } }),
++      Highlight,
++      TextAlign.configure({ types: ["paragraph", "heading"] }),
++    ],
++    content: draft.content,
++    textDirection: "auto",
++    editorProps: {
++      attributes: {
++        role: "textbox",
++        "aria-label": "Document",
++        "aria-multiline": "true",
++      },
++    },
++    shouldRerenderOnTransaction: true,
++  });
++  useEffect(() => {
++    if (!editor) return;
++    function save() {
++      try {
++        localStorage.setItem(
++          key,
++          JSON.stringify({ name, cover, content: editor.getJSON() }),
++        );
++        setSaved(true);
++      } catch {
++        setSaved(false);
++      }
++    }
++    save();
++    editor.on("update", save);
++    return () => {
++      editor.off("update", save);
++    };
++  }, [editor, name, cover]);
++  function download() {
++    const a = document.createElement("a");
++    a.href = URL.createObjectURL(
++      new Blob([editor.getText()], { type: "text/plain;charset=utf-8" }),
++    );
++    a.download = (name.trim() || "Untitled") + ".txt";
++    a.click();
++    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
++  }
++  function reset(fresh) {
++    if (
++      !editor.isEmpty &&
++      !confirm(
++        "Replace the current local draft? Export first to keep a text copy.",
++      )
++    )
++      return;
++    editor.commands.clearContent();
++    if (fresh) {
++      editor.commands.setParagraph();
++      setName("Untitled");
++      setCover(false);
++    }
++    editor.commands.focus();
++  }
++  if (!editor) return null;
+   return (
+-    <div className="flex flex-col min-h-screen text-text">
+-      <Header bgApi={bgApi} />
+-      <Editor />
+-      <Footer />
++    <div
++      className={focus ? "focused" : ""}
++      style={{ "--zoom": zoom / 100 }}
++      onKeyDown={(ev) => {
++        if (ev.key === "Escape") {
++          setFocus(false);
++          document.querySelector("#find")?.hidePopover();
++        }
++        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
++          ev.preventDefault();
++          download();
++        }
++      }}
++    >
++      <Header
++        {...{
++          editor,
++          name,
++          setName,
++          saved,
++          download,
++          cover,
++          setCover,
++          bgApi,
++          reset,
++        }}
++      />
++      <main>
++        <Editor {...{ editor, cover, focus, setFocus }} />
++      </main>
++      <Footer {...{ editor, zoom, setZoom }} />
+     </div>
+-  )
+-};
++  );
++}
+diff --git a/frontend/editor-ui/vite.config.js b/frontend/editor-ui/vite.config.js
+index 64a2c14..a7876d6 100644
+--- a/frontend/editor-ui/vite.config.js
++++ b/frontend/editor-ui/vite.config.js
+@@ -13,6 +13,5 @@ export default defineConfig({
+       },
+     },
+   },
+-  devtools: { apply: 'serve' },
+   plugins: [react(), tailwindcss()],
+ })
+\ No newline at end of file
