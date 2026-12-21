@@ -7,7 +7,7 @@ import { useTheme } from "../hooks/useTheme";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { BackgroundPicker } from "../components/BackgroundPicker";
 
-export const Header = ({ bgApi }) => {
+  export const Header = ({ bgApi }) => {
   const { theme, setTheme, themes } = useTheme("dark");
 
   return (
